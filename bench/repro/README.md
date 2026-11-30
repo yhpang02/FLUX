@@ -95,3 +95,12 @@ In the fresh container command, mount this checkout at
 `/workspace/IsaacLab` in place of the original, and use the newly
 created container name with `--container`. Record the workaround with
 the run; leave the original IsaacLab checkout untouched.
+
+Passing `prepare`, `check`, or `nvidia-smi` is not an end-to-end
+smoke pass. Verify a per-method `COMPLETE` marker and the corresponding
+episode output. On the 2026-11-30 bench, the old container lost NVML,
+and a fresh container passed CUDA and reached scene initialization.
+The viewport workaround then reached camera initialization, where Kit
+stalled in `HydraTexture.create_hydra_texture`; this run did not validate
+episode completion. Do not treat the workaround as a verified fix for
+the camera stall.
