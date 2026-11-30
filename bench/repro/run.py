@@ -104,11 +104,15 @@ def configs(args):
         if group in ("standard", "forward16"):
             argv = {arg for m in cfg["models"].values() for arg in m["server_command"]}
             suite_files = ("runtime_fix/eval_render_safe.py", "tools/run_continuous_suite.py")
-            keep = lambda p: p in argv or p.endswith(suite_files)
+            def keep(p):
+                return (p in argv or p.endswith(suite_files)
+                        or (group == "forward16" and p.endswith(
+                            ("/policy_agent.py", "/policy_server.py"))))
+
             cfg["provenance_files"] = [p for p in cfg.get("provenance_files", []) if keep(p)]
             cfg["required_sha256"] = {
                 p: h for p, h in cfg.get("required_sha256", {}).items()
-                if keep(p) or (group == "forward16" and p.endswith("/policy_agent.py"))
+                if keep(p)
             }
         yield group, cfg
 
