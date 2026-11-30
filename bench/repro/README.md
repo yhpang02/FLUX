@@ -104,3 +104,19 @@ The viewport workaround then reached camera initialization, where Kit
 stalled in `HydraTexture.create_hydra_texture`; this run did not validate
 episode completion. Do not treat the workaround as a verified fix for
 the camera stall.
+
+### Bench recovery confirmed on 2026-11-30
+
+The original container `isaacnav_dynbench_gpu1_20261025` had lost
+NVML access. Once confirmed idle, restarting **only that container**
+restored GPU access and allowed the unmodified packaged evaluator to
+complete iPlanner Hospital episode 0 on GPU0 with a per-method
+`COMPLETE` marker and `summary.json`. This did not require the viewport
+patch. Do not restart an active or shared container without coordinating
+with the job owners.
+
+The successful iPlanner smoke is under
+`/mnt/data8t/yizhong/bench-repro-restored.J8MZD0/smoke-runs/Hospital/lookahead/iplanner/`.
+This confirms that the packaged runner can complete a closed-loop
+episode in the restored container; it does not by itself validate all
+eight methods or a freshly recreated container.
