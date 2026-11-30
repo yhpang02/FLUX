@@ -117,6 +117,28 @@ def configs(args):
         yield group, cfg
 
 
+def smoke_dataset(source, dest, scene):
+    """Keep original scene assets and a byte-identical episode 0."""
+    if not (dest / "manifest.json").exists():
+        manifest = json.loads((source / "manifest.json").read_text())
+        records = [r for r in manifest["records"] if r["scene"] == scene and r["episode"] == 0]
+        if len(records) != 1:
+            raise SystemExit(f"Expected exactly one episode-0 record for {scene}")
+        folder = dest / scene
+        folder.mkdir(parents=True)
+        for entry in (source / scene).iterdir():
+            if entry.name.startswith("episode_") and entry.name != "episode_0.json":
+                continue
+            (folder / entry.name).symlink_to(entry.resolve(), target_is_directory=entry.is_dir())
+        view = dest / "scene_views" / scene
+        view.mkdir(parents=True)
+        (view / scene).symlink_to(folder, target_is_directory=True)
+        manifest.update(records=records, count_per_scene=1, total_episodes=1,
+                        scenes={scene: dict(manifest["scenes"][scene], episodes=1)})
+        (dest / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    return dest
+
+
 def preflight(cfg):
     missing = []
     runner = Path(cfg["code_root"]) / "tools" / "run_continuous_suite.py"
@@ -144,12 +166,14 @@ def preflight(cfg):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("plan", "prepare", "check", "run"))
+    p.add_argument("action", choices=("plan", "prepare", "check", "run", "smoke"))
     p.add_argument("--work", type=Path, required=True,
                    help="Fresh work directory under the Docker-shared /mnt/data8t mount")
     p.add_argument("--gpu", type=int, choices=(0, 1), help="Override recorded host GPUs")
     p.add_argument("--container", default=SIM)
     p.add_argument("--group", choices=tuple(row[0] for row in GROUPS))
+    p.add_argument("--scene", choices=("Full_Warehouse", "Hospital", "Office"),
+                   default="Full_Warehouse", help="Scene for smoke (episode 0 only)")
     args = p.parse_args()
     args.work = args.work.resolve()
     selected = [(g, c) for g, c in configs(args) if args.group in (None, g)]
@@ -157,7 +181,7 @@ def main():
         for group, cfg in selected:
             print(group, ", ".join(cfg["models"]), f"({len(cfg['scenes']) * cfg['episodes']} ep/method)")
         return
-    if args.action in ("prepare", "run"):
+    if args.action in ("prepare", "run", "smoke"):
         materialize(args.work)
     if args.action == "prepare":
         return
@@ -166,7 +190,15 @@ def main():
         if args.action == "check":
             print(group, "file and configured checksum checks passed")
             continue
-        config = args.work / f"{group}.json"
+        if args.action == "smoke":
+            cfg["dataset"] = str(smoke_dataset(Path(cfg["dataset"]),
+                                              args.work / "smoke-inputs" / args.scene,
+                                              args.scene))
+            cfg["scenes"] = [args.scene]
+            cfg["episodes"] = 1
+            cfg.pop("episode_ids", None)
+            cfg["output"] = str(args.work / "smoke-runs" / args.scene / group)
+        config = args.work / f"{args.action}-{group}.json"
         config.write_text(json.dumps(cfg, indent=2) + "\n")
         subprocess.run([sys.executable, str(runner), "--config", str(config)], check=True)
         if not (Path(cfg["output"]) / "COMPLETE").is_file():
