@@ -77,3 +77,21 @@ docker run -d --name "$C" --gpus all --network host --ipc host --shm-size 8g \
 docker exec "$C" nvidia-smi -L
 python3 bench/repro/run.py smoke --work "$B/bench-repro-fresh" --container "$C" --gpu 0
 ```
+
+If Kit starts but scene initialization stalls in
+`ViewportAPI.updates_enabled`, the headless GUI viewport toggle can be
+bypassed without disabling offscreen robot cameras. Apply
+`isaaclab-headless-viewport.patch` only to a dedicated checkout at the
+pinned IsaacLab revision:
+
+```bash
+git clone --no-checkout "$B/projects/IsaacLab_zeying_138c1eb" "$B/IsaacLab-bench-offscreen"
+git -C "$B/IsaacLab-bench-offscreen" checkout --detach 138c1eb6d102386edb88cdb50f0f24ae7c857850
+git -C "$B/IsaacLab-bench-offscreen" apply "$(pwd)/bench/repro/isaaclab-headless-viewport.patch"
+git -C "$B/IsaacLab-bench-offscreen" commit -am 'Apply bench headless viewport workaround'
+```
+
+In the fresh container command, mount this checkout at
+`/workspace/IsaacLab` in place of the original, and use the newly
+created container name with `--container`. Record the workaround with
+the run; leave the original IsaacLab checkout untouched.
