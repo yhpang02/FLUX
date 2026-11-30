@@ -1,0 +1,110 @@
+{
+  "config": {
+    "output": "/mnt/data8t/yizhong/output/dynbench_raw/xnavdp_forward16_2x300_gpu0_20261115_v2",
+    "dataset": "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020",
+    "scenes": [
+      "Full_Warehouse",
+      "Hospital",
+      "Office"
+    ],
+    "episodes": 100,
+    "dependencies": [],
+    "gpus": [
+      0
+    ],
+    "wait_for_complete": [],
+    "startup_timeout": 600,
+    "stale_timeout": 240,
+    "episode_walltime_limit": 1800,
+    "max_attempts_per_episode": 3,
+    "min_free_mb": 18000,
+    "container": "isaacnav_dynbench_gpu1_20261025",
+    "code_root": "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107",
+    "allowed_resident_commands": [],
+    "provenance_files": [
+      "/mnt/data8t/yizhong/projects/NavDP_xnavdp_forward16_20261114/baselines/x-navdp/eval/src/policy_agent.py",
+      "/mnt/data8t/yizhong/projects/NavDP_xnavdp_forward16_20261114/baselines/x-navdp/eval/src/policy_server.py",
+      "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt",
+      "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107/runtime_fix/eval_render_safe.py",
+      "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107/tools/run_continuous_suite.py"
+    ],
+    "required_sha256": {
+      "/mnt/data8t/yizhong/projects/NavDP_xnavdp_forward16_20261114/baselines/x-navdp/eval/src/policy_agent.py": "03dda2b22738642f4a9e86da5cd2e3d8e0c31124eec3a8a1e835298c3b2e43f7",
+      "/mnt/data8t/yizhong/projects/NavDP_xnavdp_forward16_20261114/baselines/x-navdp/eval/src/policy_server.py": "28ec15d1b41cb6a3ce5e71edec868ef9092349f73bd4ad58420f5e73568362a2",
+      "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt": "267089a81bbbe7a913debda6603f3f1b66a79520370ce953b2d888d793b89f24"
+    },
+    "models": {
+      "xnavdp_forward16_round1": {
+        "port": 9065,
+        "health_algorithm": "x-navdp",
+        "required_health": {
+          "ok": true,
+          "checkpoint": "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt",
+          "embodiment": "wheeled",
+          "device": "cuda:0",
+          "candidate_count": 16,
+          "forward_only": true,
+          "backward_tolerance_m": 0.0001,
+          "max_resample_rounds": 64
+        },
+        "server_command": [
+          "/usr/bin/env",
+          "PYTHONPATH=/mnt/data8t/yizhong/projects/NavDP_xnavdp_forward16_20261114/baselines/x-navdp",
+          "/mnt/data8t/yizhong/envs/xnavdp_server_bff5eb88/bin/python",
+          "-u",
+          "-m",
+          "eval.src.policy_server",
+          "--port",
+          "9065",
+          "--embodiment",
+          "wheeled",
+          "--checkpoint",
+          "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt",
+          "--device",
+          "cuda:0",
+          "--no-visualization"
+        ]
+      },
+      "xnavdp_forward16_round2": {
+        "port": 9065,
+        "health_algorithm": "x-navdp",
+        "required_health": {
+          "ok": true,
+          "checkpoint": "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt",
+          "embodiment": "wheeled",
+          "device": "cuda:0",
+          "candidate_count": 16,
+          "forward_only": true,
+          "backward_tolerance_m": 0.0001,
+          "max_resample_rounds": 64
+        },
+        "server_command": [
+          "/usr/bin/env",
+          "PYTHONPATH=/mnt/data8t/yizhong/projects/NavDP_xnavdp_forward16_20261114/baselines/x-navdp",
+          "/mnt/data8t/yizhong/envs/xnavdp_server_bff5eb88/bin/python",
+          "-u",
+          "-m",
+          "eval.src.policy_server",
+          "--port",
+          "9065",
+          "--embodiment",
+          "wheeled",
+          "--checkpoint",
+          "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt",
+          "--device",
+          "cuda:0",
+          "--no-visualization"
+        ]
+      }
+    }
+  },
+  "dataset_manifest_sha256": "0be0c7b240909d4ce52d62751a21c4050646438a22e8e691b028fb8f05124870",
+  "code_commit": "6bf7c0d3964329b3afd3b145513ac3a6c6c002a0",
+  "input_sha256": {
+    "/mnt/data8t/yizhong/projects/NavDP_xnavdp_forward16_20261114/baselines/x-navdp/eval/src/policy_agent.py": "03dda2b22738642f4a9e86da5cd2e3d8e0c31124eec3a8a1e835298c3b2e43f7",
+    "/mnt/data8t/yizhong/projects/NavDP_xnavdp_forward16_20261114/baselines/x-navdp/eval/src/policy_server.py": "28ec15d1b41cb6a3ce5e71edec868ef9092349f73bd4ad58420f5e73568362a2",
+    "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt": "267089a81bbbe7a913debda6603f3f1b66a79520370ce953b2d888d793b89f24",
+    "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107/runtime_fix/eval_render_safe.py": "d75e061a72a394d6f67ad57ca57a05c8bf3f88828ecf0f1090445328609de74f",
+    "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107/tools/run_continuous_suite.py": "481ba66eaa7e67045695ba7f81b887fce78d0b2422cc83e4451f74c8c7d73c6a"
+  }
+}

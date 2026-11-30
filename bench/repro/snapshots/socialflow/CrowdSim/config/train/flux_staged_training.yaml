@@ -1,0 +1,39 @@
+_include: flux_pedestrian_stage_a.yaml
+
+train:
+  batch_size: 256
+  num_workers: 8
+  validation_samples: 1600
+  validation_batch_size: 64
+  checkpoint_every_steps: 500
+  diagnostic_every_steps: 100
+  log_every_batches: 20
+
+stages:
+  A:
+    pedestrian_only: true
+    generator_only: false
+    epochs: 3
+    learning_rate: 5.0e-5
+    pedestrian_learning_rate: 5.0e-5
+    rgbd_tail_learning_rate: 5.0e-6
+    best_metric: ped_future_ade_m
+    selection_requires_motion_gain: true
+  B1:
+    pedestrian_only: false
+    generator_only: true
+    epochs: 1
+    learning_rate: 2.0e-5
+    pedestrian_learning_rate: 0.0
+    rgbd_tail_learning_rate: 0.0
+    best_metric: ade
+    selection_requires_motion_gain: false
+  B2:
+    pedestrian_only: false
+    generator_only: false
+    epochs: 3
+    learning_rate: 2.0e-5
+    pedestrian_learning_rate: 5.0e-6
+    rgbd_tail_learning_rate: 1.0e-6
+    best_metric: ade
+    selection_requires_motion_gain: false

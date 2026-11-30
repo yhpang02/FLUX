@@ -1,0 +1,18 @@
+model:
+  candidates: 8
+
+# Candidate ranking is identical to CrowdSim BEV-CFM evaluation. In the
+# official static NavDP benchmark the neighbor-related terms are inactive.
+selection:
+  progress_weight: 4.0
+  safety_weight: 4.0
+  smoothness_weight: 0.2
+  feasibility_weight: 4.0
+  collision_penalty: 100.0
+  safety_distance: 0.8
+  collision_distance: 0.4
+  static_safety_distance: 0.6
+  static_collision_distance: 0.35
+  static_safety_weight: 4.0
+  static_collision_penalty: 100.0
+  static_samples_per_segment: 4

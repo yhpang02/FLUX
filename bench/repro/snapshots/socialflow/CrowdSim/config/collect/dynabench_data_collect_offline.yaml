@@ -1,0 +1,60 @@
+# DynBench static offline collection: ESDF + A* RGB-D trajectories.
+# No PPO policy and no DynBench episode JSON are used.
+_include: navdp_offline_camera.yaml
+
+scene: dynabench_full_warehouse
+scene_usd: /data/DynBench/isaacsim_scene/Full_Warehouse/full_warehouse.usd
+use_usd_scene: true
+
+static_people:
+  enabled: true
+  count: 20
+  body_radius_m: 0.35
+  minimum_spacing_m: 1.2
+  route_pairs_per_layout: 5
+  minimum_static_clearance_m: 0.35
+  ground_offset_m: 0.05
+  model_dir: data/smpl
+  texture_dir: data/smpl/SMPLitex-textures
+  appearance_seed: 142
+  shape_std: 0.55
+  shape_clip: 1.25
+
+planner:
+  occupancy_resolution_m: 0.05
+  robot_radius_m: 0.55
+  coarse_resolution_m: 0.20
+  waypoint_spacing_m: 0.16
+  planning_waypoint_spacing_m: 0.16
+  minimum_route_length_m: 10.0
+  maximum_route_length_m: 25.0
+  preferred_clearance_max_m: 1.8
+  modes_per_pair: 1
+  lateral_offsets_m: [0.0, 1.5, -1.5, 3.0, -3.0]
+  via_fractions: [0.35, 0.50, 0.65]
+  refinement_radius_m: 0.30
+  refinement_deviation_weight: 0.8
+  spline_smoothing: 0.08
+  minimum_mode_separation_m: 0.35
+  yaw_endpoint_lookahead_points: 2
+  # Keep one primary A* route and use fallback corridors only when needed.
+  # Forty safe smoothing passes are sufficient for all DynBench assets.
+  global_smoothing_iterations: 40
+  global_smoothing_step: 0.18
+  global_reference_weight: 0.025
+  obstacle_influence_m: 1.00
+  maximum_turn_radians: 0.32
+  heading_alignment:
+    enabled: true
+    offsets_degrees: [-180, -150, -120, -90, 90, 120, 150, 180]
+    join_distances_m: [2.0, 3.0, 4.0, 5.0]
+    control_lengths_m: [0.6, 1.0, 1.4, 1.8, 2.2]
+
+collection:
+  seed: 342
+  route_pairs: 100
+  routes_per_shard: 10
+  output_dir: output/dynabench_data_collect/full_warehouse_offline_sharp_turn
+
+camera:
+  device: cuda:0

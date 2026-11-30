@@ -1,0 +1,140 @@
+# CrowdSim config for CBF data collection (collect_cbf_buffer.py).
+#
+# Key differences from the training env.yaml:
+#   • planning_clearance = 1.5 m  — keeps goals reachable with the CBF barrier
+#     radius (safe_r); otherwise many goals would be physically unreachable.
+#   • num_robots = 1  — CBF is a serial NLP solver so only 1 active robot.
+#   • map/depth/RGB are enabled and recorded as separate CFM modalities.
+#   • curriculum disabled — fixed crowd density throughout the rollout.
+
+scene: warehouse
+
+
+humanoid:
+  human_mesh: true
+  hide_humanoid: true
+  checkpoint: data/pretrained_models/masked_mimic/smpl/last.ckpt
+  motion_file: ../Assets/motion/amass_smpl_validation.pt
+  min_heading_speed: 0.05
+
+
+car:
+  usd: nova_carter
+  prim_name: Car
+  z: 0.0
+
+
+sensors:
+  camera:
+    enabled: true
+    height: 480
+    width: 640
+    horizontal_fov: 90.0
+    # Rigid mount in the Car local frame (+x = forward, +z = up).  Keeping it
+    # close to the chassis avoids the orbit of a rear chase-camera offset.
+    mount_prim_path: chassis_link
+    pos: [0.25, 0.0, 0.6]
+    rot: [0.5, -0.5, 0.5, -0.5]
+    convention: ros
+  lidar:
+    enabled: false
+    horizontal_res: 1.0
+    mesh_prims: [/World/Scene]
+
+
+navigation:
+
+  num_humanoids: 10
+  num_robots: 1
+
+  path:
+    seed: 7
+    planning_step_size: 0.5
+    planning_clearance: 1.5       # MUST be > robot_radius + goal_tolerance
+                                  # so CBF-reachable goals are sampled.
+    min_start_goal_distance: 7.0
+    max_start_goal_distance: 10.0
+    min_spawn_spacing: 1.5
+  goal_tolerance: 0.75
+  waypoint_tolerance: 0.5
+  collision_distance: 0.7
+
+  local:
+    target_timestep: 8.333333    # preserve the former 0.333 s target horizon
+    max_speed: 1.0
+    agent_radius: 0.35
+    safe_distance: 1.2
+    neighbor_radius: 4.0
+    interaction_radius: 5.0
+    velocity_smoothing: 0.8
+    max_acceleration: 4.0
+    max_yaw_rate: 3.0
+    prediction_horizon: 3.5
+    ttc_threshold: 3.0
+    ttc_gain: 28.0
+
+  update_hz: 25.0
+  log_interval: 30
+
+  rl:
+    num_neighbors: 4
+    map_enabled: true
+    map_size: 24
+    max_linear_velocity: 1.0
+    max_angular_velocity: 1.0
+    initial_heading_min_offset_degrees: 30.0
+    initial_heading_max_offset_degrees: 120.0
+    depth_enabled: true
+    depth_size: 224
+    depth_max_range: 5.0
+    rgb_enabled: true
+    rgb_size: 224
+    max_episode_steps: 1000
+    stuck_window: 250            # 10 seconds at 25 Hz
+    stuck_threshold: 0.1         # metres — robot is stuck if it moved less than this
+
+  # ── CBF controller params ──────────────────────────────────────────
+  # collect_cbf_buffer.py reads these; CLI flags can override individually.
+  cbf:
+    control_period: 0.08        # Solve every two 25 Hz base steps.
+    gamma: 0.7                   # CBF decay rate γ ∈ (0, 1)
+    safety_margin: 0.3           # safe_r = robot_radius + safety_margin
+    horizon: 30                  # MPC prediction horizon (steps)
+    cbf_horizon: 10               # CBF constraints only on first N steps
+    n_obs_max: 5                 # handle the nearest N obstacles
+    static_obstacles: true      # also avoid static map obstacles?
+    dt: 0.1                    # Match the MPC control period.
+
+  recording:
+    enabled: true
+    output_dir: output/crowdsim_navigation
+
+
+# ── Data-collection runtime params ──────────────────────────────────
+# All can be overridden by the matching CLI flag (e.g. --collect-steps N).
+collection:
+  headless: true                # run without a display window
+  checkpoint_every: 100
+  collect_steps: 500000           # total simulation steps (1 env × steps)
+  min_episode_len: 16            # discard episodes shorter than this
+  only_success: true            # keep only episodes that reached the goal
+  # CBF collection artifacts are isolated from PPO collection:
+  # raw_cbf_*.pt, checkpoints/, GIF previews, and wandb_collect/.
+  output_dir: output/collect_buffer/cbf
+
+
+# ── GIF preview ─────────────────────────────────────────────────────
+# Per-episode full-panel GIF (bird's-eye + RGB + depth + obs + action, every
+# frame).  Omit gif.out (or set null) to skip GIF rendering entirely.
+# every_episodes: render one GIF every N completed episodes (saved as
+#   run_ep{N:04d}.gif next to gif.out, uploaded to wandb).
+gif:
+  out: output/collect_buffer/cbf/preview/run.gif
+  fps: 7.5
+  every_episodes: 10
+
+
+# ── W&B logging ─────────────────────────────────────────────────────
+wandb:
+  enabled: true
+  project: crowdsim-flow-data

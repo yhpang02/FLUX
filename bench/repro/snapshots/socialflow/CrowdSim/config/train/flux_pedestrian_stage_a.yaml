@@ -1,0 +1,20 @@
+_include: flux_modeless_pedestrian.yaml
+
+output_dir: output/pedestrian_stage_a
+
+# Starting configuration, not a claimed optimal sweep result.
+# Outputs and GT remain displacement in metres; only delta LOSS uses m/s.
+pedestrian:
+  lambda_current: 1.0
+  lambda_delta: 1.0
+  lambda_exist: 0.3
+  delta_units: velocity
+  current_beta: 1.0
+  delta_beta: 0.5
+
+train:
+  pedestrian_only: true
+  epochs: 3
+  batch_size: 160
+  validation_batches: 10
+  diagnostic_every_steps: 50

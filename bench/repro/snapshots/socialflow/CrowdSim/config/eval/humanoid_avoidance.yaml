@@ -1,0 +1,74 @@
+scene: bidirectional_open
+
+humanoid:
+  human_mesh: true
+  hide_humanoid: true
+  checkpoint: data/pretrained_models/masked_mimic/smpl/last.ckpt
+  motion_file: ../Assets/motion/amass_smpl_validation.pt
+  min_heading_speed: 0.05
+
+car:
+  usd: nova_carter
+  prim_name: Car
+  z: 0.0
+  rl_policy: false
+
+sensors:
+  camera:
+    enabled: false
+  lidar:
+    enabled: false
+
+navigation:
+  num_humanoids: 10
+  num_robots: 0
+  scenario:
+    type: bidirectional_flow
+    point_a: [-0.475, -9.125]
+    point_b: [-0.475, -1.125]
+    point_c: [-0.475, 6.875]
+    point_d: [-0.475, 14.875]
+    lane_offset: 0.8
+    endpoint_margin: 1.2
+    longitudinal_jitter: 0.0
+    lateral_jitter: 0.0
+    mirror: false
+    ignore_static_obstacles: true
+  path:
+    seed: 7
+    planning_step_size: 0.5
+    planning_clearance: 0.5
+    min_start_goal_distance: 7.0
+    max_start_goal_distance: 18.0
+    min_spawn_spacing: 0.8
+  goal_tolerance: 0.75
+  waypoint_tolerance: 0.5
+  collision_distance: 0.7
+  local:
+    target_timestep: 8.333333
+    max_speed: 1.0
+    agent_radius: 0.35
+    safe_distance: 1.2
+    neighbor_radius: 4.0
+    interaction_radius: 5.0
+    velocity_smoothing: 0.8
+    max_acceleration: 4.0
+    max_yaw_rate: 3.0
+    prediction_horizon: 3.5
+    ttc_threshold: 3.0
+    ttc_gain: 28.0
+  update_hz: 25.0
+  log_interval: 30
+  recording:
+    enabled: true
+    output_dir: output/humanoid_avoidance_eval/navigation
+
+markers:
+  enabled: false
+
+evaluation:
+  steps: 900
+  headless: true
+  output_dir: output/humanoid_avoidance_eval
+  gif_fps: 10.0
+  gif_stride: 3

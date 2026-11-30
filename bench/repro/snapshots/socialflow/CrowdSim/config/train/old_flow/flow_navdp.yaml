@@ -1,0 +1,30 @@
+# Full FLUX/NavDP RGBD backbone with the existing CrowdSim CFM action decoder.
+
+navigation:
+  update_hz: 30.0
+  rl:
+    use_neighbors: false
+    map_enabled: false
+    max_linear_velocity: 1.0
+    max_angular_velocity: 1.0
+    depth_enabled: true
+    depth_size: 224
+    depth_max_range: 5.0
+    rgb_enabled: true
+
+train:
+  epochs: 50
+  batch_size: 128
+  lr: 0.0003
+  save_every: 5
+  val_ratio: 0.1
+  val_samples: 8
+  val_batches: 200
+  val_every: 5
+  num_workers: 4
+  prefetch_factor: 2
+  # Match FLUX's native token width, avoiding a lossy 384 -> 256 projection.
+  decoder_dim: 384
+  decoder_layers: 16
+  visual_backbone_type: navdp
+  navdp_pretrained: FLUX/checkpoints/flux_v1.ckpt

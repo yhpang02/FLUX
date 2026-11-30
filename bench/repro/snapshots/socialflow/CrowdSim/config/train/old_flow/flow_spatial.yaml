@@ -1,0 +1,33 @@
+# Vision-first CFM pretraining. RGB and depth remain spatial token grids;
+# occupancy map is intentionally disabled to prevent a privileged-map shortcut.
+
+navigation:
+  update_hz: 30.0
+  rl:
+    use_neighbors: false
+    map_enabled: false
+    map_size: 0
+    max_linear_velocity: 1.0
+    max_angular_velocity: 1.0
+    depth_enabled: true
+    depth_size: 224
+    depth_max_range: 5.0
+    depth_use_vit: true
+    rgb_enabled: true
+    rgb_use_vit: true
+
+train:
+  epochs: 50
+  # Two 8x8 visual token grids plus a trainable depth ViT require a smaller
+  # batch than the old pooled-CNN/map model.
+  batch_size: 32
+  lr: 0.0003
+  save_every: 5
+  val_ratio: 0.1
+  val_samples: 8
+  val_batches: 0
+  decoder_dim: 384
+  decoder_layers: 16
+  visual_backbone_type: spatial_tokens
+  no_wandb: false
+  no_auto_eval: false

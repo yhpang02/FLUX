@@ -1,0 +1,54 @@
+_include: dynabench_office_plan.yaml
+dynamic_people:
+  enabled: true
+  method: orca
+  count: 3
+  # Quality filtering is intentionally disabled for unrestricted collection.
+  filter_invalid: false
+  require_success: false
+  duration_s: 20.0
+  speed_mps: 0.9
+  speed_range_mps: [0.75, 1.10]
+  substeps: 4
+  robot_kinematics_before_orca: true
+  # Office has disconnected/narrow branches; constrain sampling to the route
+  # corridor so rejected people/goals are replaced without long retries.
+  spawn_distance_to_route_m: 3.0
+  spawn_route_start_fraction: 0.20
+  spawn_route_end_fraction: 0.80
+  oncoming_fraction: 0.67
+  crossing_offset_m: 3.0
+  goal_reference_distance_m: 2.5
+  goal_sampling_attempts: 120
+  goal_min_distance_m: 3.0
+  goal_max_distance_m: 15.0
+  goal_min_route_length_m: 8.0
+  robot_route_lookahead_m: 0.7
+  people_route_lookahead_m: 0.40
+  people_reverse_at_goal: true
+  minimum_goal_bearing_separation_rad: 0.7854
+  success_goal_tolerance_m: 1.0
+  success_min_progress: 0.50
+  stuck_window_s: 5.0
+  stuck_displacement_m: 0.10
+  max_angular_speed_rps: 3.0
+  angular_speed_p95_rps: 2.0
+  max_heading_reversals: 60
+  minimum_robot_travel_m: 3.0
+  animation:
+    enabled: true
+    motion_file: examples/data/smplx/walking_smplx_amass.npz
+    up_axis: y
+    seed: 142
+    blend_time_s: 0.25
+planner:
+  # Office's branching map makes heading-alignment retries expensive and
+  # provides little benefit for the dynamic interaction routes.
+  heading_alignment:
+    enabled: false
+  global_smoothing_iterations: 40
+  minimum_route_length_m: 25.0
+  maximum_route_length_m: 40.0
+collection:
+  route_pairs: 10
+  routes_per_shard: 1

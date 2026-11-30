@@ -1,0 +1,99 @@
+{
+  "config": {
+    "output": "/mnt/data8t/yizhong/output/dynbench_raw/iplanner_viplanner_full_lookahead_2x3x100_gpu1_20261108",
+    "dataset": "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020",
+    "code_root": "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108",
+    "container": "isaacnav_dynbench_gpu1_20261025",
+    "controller": "lookahead",
+    "episodes": 100,
+    "gpus": [
+      1
+    ],
+    "scenes": [
+      "Full_Warehouse",
+      "Hospital",
+      "Office"
+    ],
+    "startup_timeout": 600,
+    "stale_timeout": 180,
+    "episode_walltime_limit": 1800,
+    "max_attempts_per_episode": 3,
+    "allowed_resident_commands": [],
+    "provenance_files": [
+      "/home/yizhong/project/model/plannernet.pt",
+      "/home/yizhong/project/model/model.pt",
+      "/home/yizhong/project/model/mask2former_r50_8xb2-lsj-50e_coco-panoptic_20230118_125535-54df384a.pth",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/tools/run_continuous_suite.py",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/runtime_fix/eval_render_safe.py",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/iplanner/iplanner_server.py",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/iplanner/configs/iplanner.yaml",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/viplanner/viplanner_server.py",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/viplanner/configs/viplanner.yaml"
+    ],
+    "models": {
+      "iplanner": {
+        "port": 9080,
+        "health_algorithm": "iplanner",
+        "server_command": [
+          "/home/yizhong/miniconda3/envs/navdp/bin/python",
+          "-u",
+          "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/iplanner/iplanner_server.py",
+          "--port",
+          "9080",
+          "--device",
+          "cuda:0",
+          "--config",
+          "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/iplanner/configs/iplanner.yaml",
+          "--checkpoint",
+          "/home/yizhong/project/model/plannernet.pt",
+          "--trusted-legacy-checkpoint"
+        ]
+      },
+      "viplanner": {
+        "port": 9081,
+        "health_algorithm": "viplanner",
+        "server_command": [
+          "/home/yizhong/miniconda3/envs/viplanner/bin/python",
+          "-u",
+          "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/viplanner/viplanner_server.py",
+          "--port",
+          "9081",
+          "--device",
+          "cuda:0",
+          "--config",
+          "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/viplanner/configs/viplanner.yaml",
+          "--checkpoint",
+          "/home/yizhong/project/model/model.pt",
+          "--m2f_config",
+          "/home/yizhong/miniconda3/envs/viplanner/lib/python3.10/site-packages/mmdet/.mim/configs/mask2former/mask2former_r50_8xb2-lsj-50e_coco-panoptic.py",
+          "--m2f_checkpoint",
+          "/home/yizhong/project/model/mask2former_r50_8xb2-lsj-50e_coco-panoptic_20230118_125535-54df384a.pth"
+        ]
+      }
+    },
+    "required_sha256": {
+      "/home/yizhong/project/model/plannernet.pt": "685f16cde28d05249d50d24ed79ab4bdc94b3fbbcb99c8dbaed31039d11633b9",
+      "/home/yizhong/project/model/model.pt": "2fd5219cfb160e5035d43319632b3d975637a0e770c4d455a26d3124a15ca87b",
+      "/home/yizhong/project/model/mask2former_r50_8xb2-lsj-50e_coco-panoptic_20230118_125535-54df384a.pth": "54df384aa7f293a7fb13aff779d687d8216545ebdcf8b38216b6927136406536",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/tools/run_continuous_suite.py": "549efeef29547e23066e8cb858cebde7965365287376d21e3c55dcceea5d9331",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/runtime_fix/eval_render_safe.py": "b66679616d6a59f4c36ab0b2614603a35e2b426d78be1fd04382d7315d2350c0",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/iplanner/iplanner_server.py": "af4ac1390f17acd8be43fa92034e7978828ef833bac12aa065484838ef9ab61c",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/iplanner/configs/iplanner.yaml": "934bd550f23530343261ad603de9cee3560db1d5b3c682f936c0cf28522bd473",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/viplanner/viplanner_server.py": "4fb94dfea7d6f56dc51b9ef784b2935ad224ce6b31ff25b7cdf03b527e69bb00",
+      "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/viplanner/configs/viplanner.yaml": "139f7c147c6c6d56b9644c3a505274cccc22f2f7bb5a9eeb29df98e00bdfd320"
+    }
+  },
+  "dataset_manifest_sha256": "0be0c7b240909d4ce52d62751a21c4050646438a22e8e691b028fb8f05124870",
+  "code_commit": "c68fe13d77f4a15a0e75846e40a85b2dba20c82c",
+  "input_sha256": {
+    "/home/yizhong/project/model/plannernet.pt": "685f16cde28d05249d50d24ed79ab4bdc94b3fbbcb99c8dbaed31039d11633b9",
+    "/home/yizhong/project/model/model.pt": "2fd5219cfb160e5035d43319632b3d975637a0e770c4d455a26d3124a15ca87b",
+    "/home/yizhong/project/model/mask2former_r50_8xb2-lsj-50e_coco-panoptic_20230118_125535-54df384a.pth": "54df384aa7f293a7fb13aff779d687d8216545ebdcf8b38216b6927136406536",
+    "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/tools/run_continuous_suite.py": "549efeef29547e23066e8cb858cebde7965365287376d21e3c55dcceea5d9331",
+    "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/runtime_fix/eval_render_safe.py": "b66679616d6a59f4c36ab0b2614603a35e2b426d78be1fd04382d7315d2350c0",
+    "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/iplanner/iplanner_server.py": "af4ac1390f17acd8be43fa92034e7978828ef833bac12aa065484838ef9ab61c",
+    "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/iplanner/configs/iplanner.yaml": "934bd550f23530343261ad603de9cee3560db1d5b3c682f936c0cf28522bd473",
+    "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/viplanner/viplanner_server.py": "4fb94dfea7d6f56dc51b9ef784b2935ad224ce6b31ff25b7cdf03b527e69bb00",
+    "/mnt/data8t/yizhong/projects/FLUX_full_lookahead_c68fe13_20261108/baselines/viplanner/configs/viplanner.yaml": "139f7c147c6c6d56b9644c3a505274cccc22f2f7bb5a9eeb29df98e00bdfd320"
+  }
+}

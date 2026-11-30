@@ -1,0 +1,48 @@
+# CFM baseline conditioned on current depth geometry and a dynamic pedestrian
+# BEV rasterized from the existing privileged Top-K neighbor tensors.
+
+navigation:
+  update_hz: 30.0
+  local:
+    neighbor_radius: 4.0
+  rl:
+    # Neighbor states are consumed by the BEV encoder, not flattened into the
+    # vector observation a second time.
+    use_neighbors: false
+    map_enabled: false
+    map_size: 0
+    max_linear_velocity: 1.0
+    max_angular_velocity: 1.0
+    depth_enabled: true
+    depth_size: 224
+    depth_max_range: 5.0
+    rgb_enabled: true
+
+sensors:
+  camera:
+    horizontal_fov: 90.0
+    pos: [0.25, 0.0, 0.6]
+
+train:
+  epochs: 50
+  batch_size: 128
+  lr: 0.0003
+  save_every: 5
+  val_ratio: 0.1
+  val_samples: 8
+  val_batches: 0
+  val_every: 1
+  num_workers: 4
+  prefetch_factor: 2
+  decoder_dim: 384
+  decoder_layers: 16
+  visual_backbone_type: pedestrian_bev
+  pedestrian_bev_size: 64
+  pedestrian_bev_grid: 8
+  pedestrian_bev_x_range: [-2.0, 6.0]
+  pedestrian_bev_y_range: [-4.0, 4.0]
+  pedestrian_bev_depth_weight: 0.8
+  pedestrian_bev_rgb_weight: 0.2
+  pedestrian_bev_future_times: [0.5, 1.0, 1.5, 2.0]
+  no_wandb: false
+  no_auto_eval: false

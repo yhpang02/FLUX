@@ -1,0 +1,49 @@
+# FLUX 从零训练配置（不加载预训练ckpt）
+# 用法: python CrowdSim/flux/train_flux.py --config CrowdSim/config/train/flux_scratch.yaml
+
+dataset: output/navdp_dataset/navdp_dataset_20260820_014906.pt
+pretrained_checkpoint: null  # ← null 表示从零训练，不加载任何预训练权重
+flux_root: FLUX
+normalization_config: null
+camera_mount_pos: [0.25, 0.0, 0.6]
+output_dir: output/flux_policy_scratch  # ← 单独目录，避免覆盖 fine-tune 结果
+
+seed: 42
+device: cuda
+
+wandb:
+  enabled: true
+  project: crowdsim-flux
+  entity: null
+  name: flux-scratch  # ← W&B 运行名称，方便区分
+  tags: [flux, train, from-scratch]
+
+train:
+  epochs: 30
+  batch_size: 128
+  gradient_accumulation_steps: 1
+
+  learning_rate: 5.0e-5
+  weight_decay: 1.0e-4
+  gradient_clip: 1.0
+
+  scheduler: cosine
+  warmup_steps: 500
+  min_learning_rate: 5.0e-6
+
+  validation_ratio: 0.1
+  validation_candidates: 8
+  validation_batches: 50
+  deterministic_validation: true
+
+  flow_integration_steps: 5
+
+  num_workers: 4
+  prefetch_factor: 2
+  pin_memory: true
+  persistent_workers: true
+
+  save_every: 5            # 从零训练保存频率可以低一些（省磁盘）
+  early_stopping_patience: 30
+  # Validation metric selecting flux_best.pt; lower is better.
+  best_metric: oracle_ade

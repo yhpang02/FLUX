@@ -1,0 +1,26 @@
+# Shared optimizer and rollout settings for all online FLUX GRPO experiments.
+total_planning_observations: 20000
+rollout_observations: 64
+wandb_log_every_accepted: 16
+group_size: 16
+flow_steps: 5
+sde_noise_level: 0.7
+inner_epochs: 1
+minibatch_size: 2
+learning_rate: 1.0e-6
+weight_decay: 1.0e-4
+clip_range: 5.0e-4
+adv_clip_max: 5.0
+kl_beta: 0.05
+gradient_clip: 1.0
+decoder_last_n: 4
+save_every_updates: 10
+
+# Preserve the frozen SFT trajectory arc length and goal progress on the same
+# observation and random draws. Endpoint displacement remains diagnostic only.
+# Deployment candidate selection remains unchanged.
+motion_constraint:
+  enabled: true
+  weight: 4.0
+  min_arc_length_ratio: 1.0
+  min_goal_progress_ratio: 1.0

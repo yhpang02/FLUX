@@ -1,0 +1,10 @@
+# Shared by GRPO training, real-time FLUX deployment and closed-loop benchmark.
+preference_weight: 2.0
+goal_progress_scale_m: 1.0
+goal_reward_weight: 1.0
+stop_displacement_m: 0.5
+stop_penalty_weight: 1.0
+goal_tolerance_m: 0.5
+smoothness_weight: 0.1
+smoothness_position_scale_m: 0.1
+smoothness_yaw_scale_rad: 0.2

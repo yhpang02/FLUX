@@ -1,0 +1,20 @@
+# Online GRPO ablation using navigation rules only: no Teacher/reward-model preference.
+generator_checkpoint: output/flux_policy/RUN/checkpoints/flux_best.pt
+reward_source: rule
+seed: 42
+
+train:
+  _include: ../common/flux_online_grpo_train.yaml
+  output_dir: output/flux_online_grpo_rule
+  reward_shaping:
+    _include: ../common/flux_composite_reward.yaml
+    preference_weight: 0.0
+    static_obstacle_weight: 1.0
+    static_obstacle_safety_distance_m: 1.0
+
+wandb:
+  enabled: true
+  project: crowdsim-flux-grpo
+  group: flux-online-rule
+  name: null
+  tags: [flux, online, grpo, rule, static-obstacle]

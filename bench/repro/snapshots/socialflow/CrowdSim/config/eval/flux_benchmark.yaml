@@ -1,0 +1,126 @@
+# Fair FLUX/NavDP comparison: this file mirrors eval/navdp.yaml. Keep scene,
+# camera, navigation, controller, evaluation and rendering values identical.
+scene: warehouse
+
+wandb:
+  enabled: true
+  project: crowdsim-flux
+  entity: null
+  name: null
+  tags: [flux, eval, shared-mpc]
+
+humanoid:
+  human_mesh: true
+  hide_humanoid: true
+  checkpoint: data/pretrained_models/masked_mimic/smpl/last.ckpt
+  motion_file: ../Assets/motion/amass_smpl_validation.pt
+  min_heading_speed: 0.05
+
+car:
+  usd: nova_carter
+  prim_name: Car
+  z: 0.0
+sensors:
+  camera:
+    enabled: true
+    height: 360
+    width: 640
+    horizontal_fov: 67.8
+    mount_prim_path: chassis_link
+    pos: [0.0, 0.0, 0.3]
+    rot: [0.5, -0.5, 0.5, -0.5]
+    convention: ros
+  lidar:
+    enabled: false
+
+navigation:
+  num_humanoids: 0
+  num_robots: 1
+  path:
+    seed: 7
+    planning_step_size: 0.5
+    planning_clearance: 0.5
+    min_start_goal_distance: 7.0
+    max_start_goal_distance: 10.0
+    min_spawn_spacing: 1.5
+  goal_tolerance: 1.0
+  waypoint_tolerance: 0.5
+  collision_distance: 0.7
+  local:
+    target_timestep: 8.333333
+    max_speed: 1.0
+    agent_radius: 0.35
+    safe_distance: 1.2
+    neighbor_radius: 4.0
+    interaction_radius: 5.0
+    velocity_smoothing: 0.8
+    max_acceleration: 4.0
+    max_yaw_rate: 3.0
+    prediction_horizon: 3.5
+    ttc_threshold: 3.0
+    ttc_gain: 28.0
+  update_hz: 25.0
+  log_interval: 30
+  rl:
+    num_neighbors: 4
+    map_size: 0
+    # Match the velocity scale of the CrowdSim PPO demonstration dataset.
+    max_linear_velocity: 0.5
+    max_angular_velocity: 0.5
+    depth_enabled: true
+    depth_size: 224
+    depth_max_range: 5.0
+    rgb_enabled: true
+    rgb_size: 224
+    max_episode_steps: 3000
+
+model:
+  flux_root: FLUX
+  # rule | reward_model | rule_reward_model
+  selection_mode: rule
+  reward_checkpoint: null
+  reward_shaping:
+    _include: ../common/flux_composite_reward.yaml
+  normalization_config: null
+  device: null
+  candidates: 16
+  history_period: 0.16
+  integration_steps: 5
+  planning_period: 2.4
+  stop_threshold: -3.0
+  apply_stop_trajectory: true
+
+controller:
+  type: trajectory_trend
+  control_period: 0.08
+  horizon: 24
+  trajectory_dt: 0.16
+  prediction_dt: 0.08
+  max_linear_velocity: 0.5
+  max_angular_velocity: 0.5
+  control_index: 0
+  position_weight: 10.0
+  heading_weight: 2.0
+  terminal_position_weight: 20.0
+  terminal_heading_weight: 4.0
+  linear_control_weight: 0.02
+  angular_control_weight: 0.05
+  linear_delta_weight: 0.05
+  angular_delta_weight: 0.1
+  solver_max_iterations: 100
+  solver_acceptable_tolerance: 1.0e-8
+  solver_acceptable_objective_change: 1.0e-6
+
+evaluation:
+  steps: 900
+  headless: true
+  seed: 42
+  episodes_per_robot: 100
+  timeout_steps: 3000
+  output_dir: output/flux_eval
+
+render:
+  max_frames: 300
+  fps: 10.0
+  trail_length: 120
+  tile_px: 900

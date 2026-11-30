@@ -1,0 +1,36 @@
+_include: dynabench_full_warehouse_orca_test.yaml
+
+# Dense static and dynamic traffic for mining robot detour trajectories.
+static_people:
+  enabled: true
+  count: 30
+  minimum_spacing_m: 1.0
+  route_pairs_per_layout: 5
+
+dynamic_people:
+  enabled: true
+  method: orca
+  count: 8
+  duration_s: 30.0
+  speed_mps: 0.9
+  speed_range_mps: [0.70, 1.15]
+  spawn_distance_to_route_m: 2.0
+  spawn_route_start_fraction: 0.10
+  spawn_route_end_fraction: 0.90
+  oncoming_fraction: 0.50
+  crossing_offset_m: 2.5
+  goal_reference_distance_m: 2.5
+  goal_min_distance_m: 5.0
+  goal_max_distance_m: 20.0
+  goal_min_route_length_m: 12.0
+  people_reverse_at_goal: true
+  filter_invalid: false
+  require_success: false
+
+planner:
+  minimum_route_length_m: 25.0
+  maximum_route_length_m: 40.0
+
+collection:
+  route_pairs: 1000
+  routes_per_shard: 1

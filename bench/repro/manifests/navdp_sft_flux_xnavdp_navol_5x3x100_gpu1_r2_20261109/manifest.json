@@ -1,0 +1,300 @@
+{
+  "config": {
+    "output": "/mnt/data8t/yizhong/output/dynbench_raw/navdp_sft_flux_xnavdp_navol_5x3x100_gpu1_r2_20261109",
+    "dataset": "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020",
+    "scenes": [
+      "Full_Warehouse",
+      "Hospital",
+      "Office"
+    ],
+    "episodes": 100,
+    "dependencies": [],
+    "gpus": [
+      1
+    ],
+    "wait_for_complete": [
+      "/mnt/data8t/yizhong/output/dynbench_raw/iplanner_viplanner_full_lookahead_2x3x100_gpu1_20261108/COMPLETE"
+    ],
+    "startup_timeout": 600,
+    "stale_timeout": 180,
+    "episode_walltime_limit": 1800,
+    "max_attempts_per_episode": 3,
+    "min_free_mb": 18000,
+    "container": "isaacnav_dynbench_gpu1_20261025",
+    "code_root": "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107",
+    "allowed_resident_commands": [],
+    "provenance_files": [
+      "/home/yizhong/miniconda3/envs/viplanner/lib/python3.10/site-packages/mmdet/.mim/configs/mask2former/mask2former_r50_8xb2-lsj-50e_coco-panoptic.py",
+      "/home/yizhong/project/model/mask2former_r50_8xb2-lsj-50e_coco-panoptic_20230118_125535-54df384a.pth",
+      "/home/yizhong/project/model/model.pt",
+      "/home/yizhong/project/model/plannernet.pt",
+      "/mnt/data8t/yizhong/checkpoints/anchor5_inputs/navdp-cross-modal.ckpt",
+      "/mnt/data8t/yizhong/checkpoints/flux_official/flux_v1.ckpt",
+      "/mnt/data8t/yizhong/checkpoints/navol_e14c963/navol-mpc-iter1000.pt",
+      "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt",
+      "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020/ours_selector_config.yaml",
+      "/mnt/data8t/yizhong/output/isaacnav_no_ped_supervision_ablation_20261024/train/20261024_214021_959516_modeless_pedestrian/best.pt",
+      "/mnt/data8t/yizhong/output/isaacnav_postfusion_sft_full_6x6_20261024/stage_b/20261024_174029_612419_modeless_pedestrian/best.pt",
+      "/mnt/data8t/yizhong/output/ped_a6b6_avoidance_u100_20261016_005509/update_0100.pt",
+      "/mnt/data8t/yizhong/output/retained_grpo_assets/ranger_safe_positive_rms020_train1000_100iter_v1/dynamic_linear_cosine_decay_100_rms0.2_late2_safe_positive/update_0100.pt",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/iplanner/configs/iplanner.yaml",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/iplanner/iplanner_server.py",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/viplanner/configs/viplanner.yaml",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/viplanner/viplanner_server.py",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_xnavdp_bff5eb88_20261030/runtime_fix/eval_render_safe.py",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_xnavdp_bff5eb88_20261030/utils_tasks/client_utils.py",
+      "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107/runtime_fix/eval_render_safe.py",
+      "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107/tools/run_continuous_suite.py",
+      "/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/flux/server.py",
+      "/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/navdp/navdp_server.py",
+      "/mnt/data8t/yizhong/projects/NavDP_xnavdp_bff5eb88_20261030/baselines/x-navdp/eval/src/policy_server.py",
+      "/mnt/data8t/yizhong/projects/NavOL_e14c963_20261101/deployment/navol_dynbench_server.py",
+      "/mnt/data8t/yizhong/projects/a6b6_avoid_u100_3c220b3_20261016_165154/CrowdSim/tools/navdp_modeless_server.py"
+    ],
+    "required_sha256": {
+      "/home/yizhong/miniconda3/envs/viplanner/lib/python3.10/site-packages/mmdet/.mim/configs/mask2former/mask2former_r50_8xb2-lsj-50e_coco-panoptic.py": "66db81f62384c5392244bc43b66fc0730a73964fbb5dbdcefe0224a7e2a797b2",
+      "/home/yizhong/project/model/mask2former_r50_8xb2-lsj-50e_coco-panoptic_20230118_125535-54df384a.pth": "54df384aa7f293a7fb13aff779d687d8216545ebdcf8b38216b6927136406536",
+      "/home/yizhong/project/model/model.pt": "2fd5219cfb160e5035d43319632b3d975637a0e770c4d455a26d3124a15ca87b",
+      "/home/yizhong/project/model/plannernet.pt": "685f16cde28d05249d50d24ed79ab4bdc94b3fbbcb99c8dbaed31039d11633b9",
+      "/mnt/data8t/yizhong/checkpoints/anchor5_inputs/navdp-cross-modal.ckpt": "3bb3ad4ab241e857bb57a4021cc6aab76d5263e81fbf80298d579053ef011947",
+      "/mnt/data8t/yizhong/checkpoints/flux_official/flux_v1.ckpt": "87a6946c988cad0be39b3d5b6786fc5f3c14817a58fc5228c86975b4c2d94198",
+      "/mnt/data8t/yizhong/checkpoints/navol_e14c963/navol-mpc-iter1000.pt": "ab478eb8e38b003696d61fb8d76ec62281e3a4f1b4a276997cd2b92333655aca",
+      "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt": "267089a81bbbe7a913debda6603f3f1b66a79520370ce953b2d888d793b89f24",
+      "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020/ours_selector_config.yaml": "eb926f05a042e495872c41e23922977b54b49fb87c480e6782b527caeddcec69",
+      "/mnt/data8t/yizhong/output/isaacnav_no_ped_supervision_ablation_20261024/train/20261024_214021_959516_modeless_pedestrian/best.pt": "2d6b9019a1e48f0e94006b72fb5c61b1568284d01f20898920463401ae97686e",
+      "/mnt/data8t/yizhong/output/isaacnav_postfusion_sft_full_6x6_20261024/stage_b/20261024_174029_612419_modeless_pedestrian/best.pt": "b9daaef99e2b037e5c558bf46d1ccfedd75044e7aef07be8a59f128d871592a6",
+      "/mnt/data8t/yizhong/output/ped_a6b6_avoidance_u100_20261016_005509/update_0100.pt": "bdb3ebd02a64ec63b06f4b1410763325930cc630f4047839a6e4f53dde4886c1",
+      "/mnt/data8t/yizhong/output/retained_grpo_assets/ranger_safe_positive_rms020_train1000_100iter_v1/dynamic_linear_cosine_decay_100_rms0.2_late2_safe_positive/update_0100.pt": "9e00d899a41fe64c0b3705ebf58d86d2c6ae6b2e410f8868aa5eeecc7037afe1",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/iplanner/configs/iplanner.yaml": "934bd550f23530343261ad603de9cee3560db1d5b3c682f936c0cf28522bd473",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/iplanner/iplanner_server.py": "af4ac1390f17acd8be43fa92034e7978828ef833bac12aa065484838ef9ab61c",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/viplanner/configs/viplanner.yaml": "139f7c147c6c6d56b9644c3a505274cccc22f2f7bb5a9eeb29df98e00bdfd320",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/viplanner/viplanner_server.py": "4fb94dfea7d6f56dc51b9ef784b2935ad224ce6b31ff25b7cdf03b527e69bb00",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_xnavdp_bff5eb88_20261030/runtime_fix/eval_render_safe.py": "44e60cb5527a8ea3d4e56a25ae874f4bde6b24a67803fa81699f72cce40c8986",
+      "/mnt/data8t/yizhong/projects/FLUX_continuous_xnavdp_bff5eb88_20261030/utils_tasks/client_utils.py": "b81df687bb9e61c48cce8dde54a7f55b77eb6b3ebfd95938f6f46d136922e1fc",
+      "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107/runtime_fix/eval_render_safe.py": "d75e061a72a394d6f67ad57ca57a05c8bf3f88828ecf0f1090445328609de74f",
+      "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107/tools/run_continuous_suite.py": "481ba66eaa7e67045695ba7f81b887fce78d0b2422cc83e4451f74c8c7d73c6a",
+      "/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/flux/server.py": "a00df6032fff7f14323f6fc2b8b6a0e54b6d45851caa04287b6a7d9bd86b1fac",
+      "/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/navdp/navdp_server.py": "cf28a593b08df4ea892f8adf678312de016dbd2db4ee9c4d0ed4fc260bdb4a5a",
+      "/mnt/data8t/yizhong/projects/NavDP_xnavdp_bff5eb88_20261030/baselines/x-navdp/eval/src/policy_server.py": "5cbcccc9a61ee93310a4c9a5b05878c6902619c94576fae8b180b9c1ea0fd51c",
+      "/mnt/data8t/yizhong/projects/NavOL_e14c963_20261101/deployment/navol_dynbench_server.py": "14a073cbb90d89d84587bcf73852f0afa1c0081d41d95e98e0e04d6e55e3b052",
+      "/mnt/data8t/yizhong/projects/a6b6_avoid_u100_3c220b3_20261016_165154/CrowdSim/tools/navdp_modeless_server.py": "525aa6bbc11554b445660e21565f138f7a933c1b75874d2e151308a446ef88cc"
+    },
+    "models": {
+      "navdp": {
+        "port": 9060,
+        "health_algorithm": "navdp",
+        "legacy_health_404_is_liveness": true,
+        "server_command": [
+          "docker",
+          "exec",
+          "-e",
+          "CUDA_VISIBLE_DEVICES=1",
+          "-e",
+          "PYTHONUNBUFFERED=1",
+          "-e",
+          "PYTHONPATH=/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff",
+          "-w",
+          "/workspace/FLUX",
+          "isaacnav_dynbench_gpu1_20261025",
+          "/isaac-sim/python.sh",
+          "-u",
+          "/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/navdp/navdp_server.py",
+          "--checkpoint",
+          "/mnt/data8t/yizhong/checkpoints/anchor5_inputs/navdp-cross-modal.ckpt",
+          "--port",
+          "9060"
+        ],
+        "server_stop_commands": [
+          [
+            "docker",
+            "exec",
+            "isaacnav_dynbench_gpu1_20261025",
+            "pkill",
+            "-TERM",
+            "-f",
+            "^/isaac-sim/kit/python/bin/python3 -u /mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/navdp/navdp_server\\.py .*--port 9060( .*)?$"
+          ],
+          [
+            "docker",
+            "exec",
+            "isaacnav_dynbench_gpu1_20261025",
+            "pkill",
+            "-KILL",
+            "-f",
+            "^/isaac-sim/kit/python/bin/python3 -u /mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/navdp/navdp_server\\.py .*--port 9060( .*)?$"
+          ]
+        ]
+      },
+      "sft": {
+        "port": 9060,
+        "health_algorithm": "flux_modeless_pedestrian",
+        "required_health": {
+          "ok": true,
+          "candidates": 16,
+          "flow_steps": 5,
+          "memory_size": 8,
+          "mode_decision": "cost",
+          "modeless": true,
+          "checkpoint": "/mnt/data8t/yizhong/output/isaacnav_postfusion_sft_full_6x6_20261024/stage_b/20261024_174029_612419_modeless_pedestrian/best.pt",
+          "load_report": {
+            "strict": true,
+            "schema": "modeless_pedestrian_ungated_memory_v4",
+            "modeless": true
+          }
+        },
+        "server_command": [
+          "/mnt/data8t/yizhong/envs/anchor5_sft/bin/python",
+          "-u",
+          "/mnt/data8t/yizhong/projects/a6b6_avoid_u100_3c220b3_20261016_165154/CrowdSim/tools/navdp_modeless_server.py",
+          "--port",
+          "9060",
+          "--device",
+          "cuda:0",
+          "--checkpoint",
+          "/mnt/data8t/yizhong/output/isaacnav_postfusion_sft_full_6x6_20261024/stage_b/20261024_174029_612419_modeless_pedestrian/best.pt",
+          "--flux-root",
+          "/mnt/data8t/yizhong/projects/FLUX_dc5a4b4_20261014_220943",
+          "--candidates",
+          "16",
+          "--flow-steps",
+          "5",
+          "--selector-config",
+          "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020/ours_selector_config.yaml"
+        ]
+      },
+      "flux": {
+        "port": 9060,
+        "health_algorithm": "flux",
+        "legacy_health_404_is_liveness": true,
+        "server_command": [
+          "docker",
+          "exec",
+          "-e",
+          "CUDA_VISIBLE_DEVICES=1",
+          "-e",
+          "PYTHONUNBUFFERED=1",
+          "-e",
+          "PYTHONPATH=/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff",
+          "-w",
+          "/workspace/FLUX",
+          "isaacnav_dynbench_gpu1_20261025",
+          "/isaac-sim/python.sh",
+          "-u",
+          "/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/flux/server.py",
+          "--checkpoint",
+          "/mnt/data8t/yizhong/checkpoints/flux_official/flux_v1.ckpt",
+          "--port",
+          "9060",
+          "--cfm-steps",
+          "5",
+          "--device",
+          "cuda:0"
+        ],
+        "server_stop_commands": [
+          [
+            "docker",
+            "exec",
+            "isaacnav_dynbench_gpu1_20261025",
+            "pkill",
+            "-TERM",
+            "-f",
+            "^/isaac-sim/kit/python/bin/python3 -u /mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/flux/server\\.py .*--port 9060( .*)?$"
+          ],
+          [
+            "docker",
+            "exec",
+            "isaacnav_dynbench_gpu1_20261025",
+            "pkill",
+            "-KILL",
+            "-f",
+            "^/isaac-sim/kit/python/bin/python3 -u /mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/flux/server\\.py .*--port 9060( .*)?$"
+          ]
+        ]
+      },
+      "xnavdp": {
+        "port": 9060,
+        "health_algorithm": "x-navdp",
+        "required_health": {
+          "ok": true,
+          "checkpoint": "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt",
+          "embodiment": "wheeled",
+          "device": "cuda:0"
+        },
+        "server_command": [
+          "/usr/bin/env",
+          "PYTHONPATH=/mnt/data8t/yizhong/projects/NavDP_xnavdp_bff5eb88_20261030/baselines/x-navdp",
+          "/mnt/data8t/yizhong/envs/xnavdp_server_bff5eb88/bin/python",
+          "-u",
+          "-m",
+          "eval.src.policy_server",
+          "--port",
+          "9060",
+          "--embodiment",
+          "wheeled",
+          "--checkpoint",
+          "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt",
+          "--device",
+          "cuda:0",
+          "--no-visualization"
+        ]
+      },
+      "navol": {
+        "port": 9060,
+        "health_algorithm": "navol",
+        "required_health": {
+          "model_loaded": true,
+          "checkpoint": "/mnt/data8t/yizhong/checkpoints/navol_e14c963/navol-mpc-iter1000.pt",
+          "device": "cuda:0",
+          "candidates": 16
+        },
+        "server_command": [
+          "/usr/bin/env",
+          "PYTHONPATH=/mnt/data8t/yizhong/projects/NavOL_e14c963_20261101/source/rsl_rl",
+          "/mnt/data8t/yizhong/envs/navol_server_e14c963/bin/python",
+          "-u",
+          "/mnt/data8t/yizhong/projects/NavOL_e14c963_20261101/deployment/navol_dynbench_server.py",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "9060",
+          "--checkpoint",
+          "/mnt/data8t/yizhong/checkpoints/navol_e14c963/navol-mpc-iter1000.pt",
+          "--device",
+          "cuda:0",
+          "--commit",
+          "e14c963bd10f7b2fd6e1c1317bf57f439682a554"
+        ]
+      }
+    }
+  },
+  "dataset_manifest_sha256": "0be0c7b240909d4ce52d62751a21c4050646438a22e8e691b028fb8f05124870",
+  "code_commit": "6bf7c0d3964329b3afd3b145513ac3a6c6c002a0",
+  "input_sha256": {
+    "/home/yizhong/miniconda3/envs/viplanner/lib/python3.10/site-packages/mmdet/.mim/configs/mask2former/mask2former_r50_8xb2-lsj-50e_coco-panoptic.py": "66db81f62384c5392244bc43b66fc0730a73964fbb5dbdcefe0224a7e2a797b2",
+    "/home/yizhong/project/model/mask2former_r50_8xb2-lsj-50e_coco-panoptic_20230118_125535-54df384a.pth": "54df384aa7f293a7fb13aff779d687d8216545ebdcf8b38216b6927136406536",
+    "/home/yizhong/project/model/model.pt": "2fd5219cfb160e5035d43319632b3d975637a0e770c4d455a26d3124a15ca87b",
+    "/home/yizhong/project/model/plannernet.pt": "685f16cde28d05249d50d24ed79ab4bdc94b3fbbcb99c8dbaed31039d11633b9",
+    "/mnt/data8t/yizhong/checkpoints/anchor5_inputs/navdp-cross-modal.ckpt": "3bb3ad4ab241e857bb57a4021cc6aab76d5263e81fbf80298d579053ef011947",
+    "/mnt/data8t/yizhong/checkpoints/flux_official/flux_v1.ckpt": "87a6946c988cad0be39b3d5b6786fc5f3c14817a58fc5228c86975b4c2d94198",
+    "/mnt/data8t/yizhong/checkpoints/navol_e14c963/navol-mpc-iter1000.pt": "ab478eb8e38b003696d61fb8d76ec62281e3a4f1b4a276997cd2b92333655aca",
+    "/mnt/data8t/yizhong/checkpoints/x-navdp_bff5eb88/x-navdp_posttrain.ckpt": "267089a81bbbe7a913debda6603f3f1b66a79520370ce953b2d888d793b89f24",
+    "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020/ours_selector_config.yaml": "eb926f05a042e495872c41e23922977b54b49fb87c480e6782b527caeddcec69",
+    "/mnt/data8t/yizhong/output/isaacnav_no_ped_supervision_ablation_20261024/train/20261024_214021_959516_modeless_pedestrian/best.pt": "2d6b9019a1e48f0e94006b72fb5c61b1568284d01f20898920463401ae97686e",
+    "/mnt/data8t/yizhong/output/isaacnav_postfusion_sft_full_6x6_20261024/stage_b/20261024_174029_612419_modeless_pedestrian/best.pt": "b9daaef99e2b037e5c558bf46d1ccfedd75044e7aef07be8a59f128d871592a6",
+    "/mnt/data8t/yizhong/output/ped_a6b6_avoidance_u100_20261016_005509/update_0100.pt": "bdb3ebd02a64ec63b06f4b1410763325930cc630f4047839a6e4f53dde4886c1",
+    "/mnt/data8t/yizhong/output/retained_grpo_assets/ranger_safe_positive_rms020_train1000_100iter_v1/dynamic_linear_cosine_decay_100_rms0.2_late2_safe_positive/update_0100.pt": "9e00d899a41fe64c0b3705ebf58d86d2c6ae6b2e410f8868aa5eeecc7037afe1",
+    "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/iplanner/configs/iplanner.yaml": "934bd550f23530343261ad603de9cee3560db1d5b3c682f936c0cf28522bd473",
+    "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/iplanner/iplanner_server.py": "af4ac1390f17acd8be43fa92034e7978828ef833bac12aa065484838ef9ab61c",
+    "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/viplanner/configs/viplanner.yaml": "139f7c147c6c6d56b9644c3a505274cccc22f2f7bb5a9eeb29df98e00bdfd320",
+    "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021/baselines/viplanner/viplanner_server.py": "4fb94dfea7d6f56dc51b9ef784b2935ad224ce6b31ff25b7cdf03b527e69bb00",
+    "/mnt/data8t/yizhong/projects/FLUX_continuous_xnavdp_bff5eb88_20261030/runtime_fix/eval_render_safe.py": "44e60cb5527a8ea3d4e56a25ae874f4bde6b24a67803fa81699f72cce40c8986",
+    "/mnt/data8t/yizhong/projects/FLUX_continuous_xnavdp_bff5eb88_20261030/utils_tasks/client_utils.py": "b81df687bb9e61c48cce8dde54a7f55b77eb6b3ebfd95938f6f46d136922e1fc",
+    "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107/runtime_fix/eval_render_safe.py": "d75e061a72a394d6f67ad57ca57a05c8bf3f88828ecf0f1090445328609de74f",
+    "/mnt/data8t/yizhong/projects/FLUX_multimethod_repeat_6bf7c0d_20261107/tools/run_continuous_suite.py": "481ba66eaa7e67045695ba7f81b887fce78d0b2422cc83e4451f74c8c7d73c6a",
+    "/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/flux/server.py": "a00df6032fff7f14323f6fc2b8b6a0e54b6d45851caa04287b6a7d9bd86b1fac",
+    "/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/navdp/navdp_server.py": "cf28a593b08df4ea892f8adf678312de016dbd2db4ee9c4d0ed4fc260bdb4a5a",
+    "/mnt/data8t/yizhong/projects/NavDP_xnavdp_bff5eb88_20261030/baselines/x-navdp/eval/src/policy_server.py": "5cbcccc9a61ee93310a4c9a5b05878c6902619c94576fae8b180b9c1ea0fd51c",
+    "/mnt/data8t/yizhong/projects/NavOL_e14c963_20261101/deployment/navol_dynbench_server.py": "14a073cbb90d89d84587bcf73852f0afa1c0081d41d95e98e0e04d6e55e3b052",
+    "/mnt/data8t/yizhong/projects/a6b6_avoid_u100_3c220b3_20261016_165154/CrowdSim/tools/navdp_modeless_server.py": "525aa6bbc11554b445660e21565f138f7a933c1b75874d2e151308a446ef88cc"
+  }
+}

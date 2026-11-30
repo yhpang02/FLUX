@@ -1,0 +1,61 @@
+seed: 42
+device: cuda
+dataset: output/bev_cfm_dataset/bev_cfm_dataset_20260814_003721.pt
+output_dir: output/bev_cfm_policy
+
+model:
+  decoder_dim: 384
+  decoder_layers: 16
+  decoder_heads: 8
+  flow_steps: 5
+  trajectory_horizon: 24
+  trajectory_scale: 5.0
+  depth_max_range: 5.0
+  bev_size: 64
+  bev_grid: 8
+  x_range: [-2.0, 6.0]
+  y_range: [-4.0, 4.0]
+  horizontal_fov: 90.0
+  camera_position: [0.25, 0.0, 0.6]
+  neighbor_radius: 4.0
+  max_linear_velocity: 1.0
+  max_angular_velocity: 1.0
+  max_linear_acceleration: 2.0
+  max_angular_acceleration: 4.0
+  speed_loss_weight: 0.01
+  angular_loss_weight: 0.01
+  linear_acceleration_loss_weight: 0.005
+  angular_acceleration_loss_weight: 0.005
+  smoothness_loss_weight: 0.002
+  training_candidates: 4
+  wta_loss_weight: 0.3
+  diversity_loss_weight: 0.05
+  diversity_ade_margin: 0.2
+  diversity_fde_margin: 0.4
+  loser_feasibility_weight: 0.1
+  required_progress_ratio: 0.8
+  progress_loss_weight: 0.05
+  backward_loss_weight: 0.02
+  terminal_heading_loss_weight: 0.03
+  persistent_turn_loss_weight: 0.002
+
+train:
+  epochs: 50
+  batch_size: 128
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  validation_ratio: 0.1
+  validation_candidates: 8
+  validation_batches: 0
+  save_every: 5
+  num_workers: 4
+  persistent_workers: true
+  prefetch_factor: 2
+  pin_memory: true
+
+wandb:
+  enabled: true
+  project: crowdsim-bev-cfm
+  name: bev_cfm_e4_goal_directed_modes

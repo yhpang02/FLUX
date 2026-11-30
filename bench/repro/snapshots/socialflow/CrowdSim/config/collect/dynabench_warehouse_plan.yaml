@@ -1,0 +1,6 @@
+_include: dynabench_data_collect_offline.yaml
+scene: dynabench_warehouse
+scene_usd: /data/DynBench/isaacsim_scene/Warehouse/warehouse.usd
+collection:
+  route_pairs: 5
+  output_dir: output/dynabench_data_collect/plan_tests/warehouse

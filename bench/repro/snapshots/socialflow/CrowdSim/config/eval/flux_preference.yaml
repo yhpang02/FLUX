@@ -1,0 +1,5 @@
+# Four-robot environment for asynchronous FLUX preference collection.
+_include: flux_policy.yaml
+
+navigation:
+  num_robots: 4

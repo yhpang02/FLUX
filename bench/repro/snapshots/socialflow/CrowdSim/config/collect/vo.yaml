@@ -1,0 +1,13 @@
+_include: ppo.yaml
+
+vo:
+  device: cuda
+  horizon: 8
+  trajectory_dt: 0.16
+  interaction_distance: 3.0
+  mode_trigger_distance: 2.0
+  collision_distance: 0.8
+  action_smoothing: 0.2
+  waypoint_lookahead: 0
+  heading_gain: 1.0
+  mode_hold_steps: 25

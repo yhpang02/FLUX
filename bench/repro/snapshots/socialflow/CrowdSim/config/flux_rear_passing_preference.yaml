@@ -1,0 +1,41 @@
+flux_checkpoint: output/flux_policy/RUN_25HZ/checkpoints/flux_best.pt
+device: cuda
+seed: 42
+
+collect:
+  env_config: CrowdSim/config/eval/flux_policy.yaml
+  output_dir: output/fluxpref/rear_passing_data
+  observations: 10000
+  num_humanoids: 20
+  num_robots: 4
+  checkpoint_every: 1000
+  pedestrian_visibility:
+    max_distance_m: 5.0
+    half_angle_degrees: 45.0
+
+label:
+  type: rear_passing
+  max_pairs_per_observation: 32
+  min_score_margin: 1.0
+  rear_passing_interaction_distance: 3.0
+  rear_passing_minimum_speed: 0.2
+  rear_passing_path_crossing_lateral_margin: 0.25
+  rear_passing_longitudinal_margin: 0.25
+  rear_passing_minimum_candidate_displacement: 0.8
+  rear_passing_max_pair_clearance_difference: 0.5
+  rear_passing_max_pair_displacement_difference: 0.75
+
+train:
+  output_dir: output/fluxpref/rear_passing_models
+  epochs: 30
+  observation_batch_size: 2
+  cache_rgbd_embeddings: true
+  embedding_batch_size: 2
+  pretrained_learning_rate: 3.0e-5
+  new_learning_rate: 3.0e-4
+  weight_decay: 1.0e-4
+  gradient_clip: 1.0
+  frozen_decoder_layers: 12
+  reward_head_hidden_dim: 256
+  validation_ratio: 0.1
+  max_validation_batches: 100

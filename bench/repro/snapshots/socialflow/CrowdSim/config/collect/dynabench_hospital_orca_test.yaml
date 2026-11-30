@@ -1,0 +1,6 @@
+_include: dynabench_hospital_dynamic_test.yaml
+dynamic_people:
+  method: orca
+collection:
+  route_pairs: 3
+  routes_per_shard: 1

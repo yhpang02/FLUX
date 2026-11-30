@@ -1,0 +1,15 @@
+_include: flux_pretrain.yaml
+
+output_dir: output/flux_trajectory_k1
+pretrained_checkpoint: NavDP/checkpoints/navdp-cross-modal.ckpt
+
+modes:
+  lambda_mode_alignment: 0.0
+  lambda_prior: 0.0
+  alignment_temperature: 0.1
+  ece_bins: 16
+
+train:
+  validation_batches: 0
+  classifier_learning_rate: 1.0e-4
+  rgbd_tail_learning_rate: 5.0e-6

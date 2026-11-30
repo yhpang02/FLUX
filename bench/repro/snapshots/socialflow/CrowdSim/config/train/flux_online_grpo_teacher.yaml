@@ -1,0 +1,26 @@
+# Online CrowdSim GRPO with privileged constant-velocity pedestrian Teacher.
+generator_checkpoint: output/flux_policy/RUN/checkpoints/flux_best.pt
+reward_source: script_teacher
+seed: 42
+
+teacher:
+  _include: ../common/flux_online_grpo_teacher.yaml
+  # Keep only observations whose candidate group has differing Teacher safety
+  # scores. Disable for an ablation that also learns goal/smoothness terms from
+  # all visible observations with a complete RGB history.
+  filter_non_varying: true
+
+train:
+  _include: ../common/flux_online_grpo_train.yaml
+  output_dir: output/flux_online_grpo
+  reward_shaping:
+    _include: ../common/flux_composite_reward.yaml
+    static_obstacle_weight: 1.0
+    static_obstacle_safety_distance_m: 1.0
+
+wandb:
+  enabled: true
+  project: crowdsim-flux-grpo
+  group: flux-online-teacher
+  name: null
+  tags: [flux, online, grpo, pedestrian-teacher]

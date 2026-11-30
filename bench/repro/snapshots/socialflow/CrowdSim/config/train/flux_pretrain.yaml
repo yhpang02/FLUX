@@ -1,0 +1,47 @@
+dataset: output/navdp_dataset/navdp_dataset_25hz.pt
+pretrained_checkpoint: FLUX/checkpoints/flux_v1.ckpt
+flux_root: FLUX
+normalization_config: null
+camera_mount_pos: [0.25, 0.0, 0.6]
+output_dir: output/flux_policy
+
+seed: 42
+device: cuda
+
+wandb:
+  enabled: true
+  project: crowdsim-flux
+  entity: null
+  name: null
+  tags: [flux, train, generator-only]
+
+train:
+  epochs: 10
+  batch_size: 128
+  gradient_accumulation_steps: 1
+  log_every_batches: 100
+
+  learning_rate: 5.0e-5
+  weight_decay: 1.0e-4
+  gradient_clip: 1.0
+
+  scheduler: cosine
+  warmup_steps: 500
+  min_learning_rate: 5.0e-6
+
+  validation_ratio: 0.1
+  validation_candidates: 8
+  validation_batches: 50
+  deterministic_validation: true
+
+  flow_integration_steps: 5
+
+  num_workers: 4
+  prefetch_factor: 2
+  pin_memory: true
+  persistent_workers: true
+
+  save_every: 1
+  early_stopping_patience: 3
+  # Validation metric selecting flux_best.pt; lower is better.
+  best_metric: oracle_ade

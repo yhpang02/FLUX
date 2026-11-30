@@ -1,0 +1,24 @@
+# Second-stage online GRPO using the fixed Bradley-Terry reward model.
+generator_checkpoint: output/flux_policy/RUN/checkpoints/flux_best.pt
+reward_source: reward_model
+reward_checkpoint: output/fluxpref/models/RUN/reward_best.pt
+seed: 42
+
+# Still evaluated for audit/filtering; it is not the optimization preference source.
+teacher:
+  _include: ../common/flux_online_grpo_teacher.yaml
+
+train:
+  _include: ../common/flux_online_grpo_train.yaml
+  output_dir: output/flux_online_grpo
+  reward_shaping:
+    _include: ../common/flux_composite_reward.yaml
+    static_obstacle_weight: 1.0
+    static_obstacle_safety_distance_m: 1.0
+
+wandb:
+  enabled: true
+  project: crowdsim-flux-grpo
+  group: flux-online-reward-model
+  name: null
+  tags: [flux, online, grpo, reward-model]

@@ -1,0 +1,70 @@
+# Physics-free NavDP expert camera collection.
+scene: warehouse
+# Match the CrowdSim warehouse runtime: load the USD scene, deactivate its
+# Shelf/PalletBin prims, then add the 30 configured static obstacles.
+scene_usd: ../Assets/Simple_Warehouse/warehouse_multiple_shelves.usd
+use_usd_scene: true
+
+static_people:
+  enabled: true
+  count: 20
+  # Physical footprint used to rasterize a standing person.  Planning adds the
+  # robot footprint below, giving a 0.35 + 0.45 = 0.80m centre-distance guard.
+  body_radius_m: 0.35
+  minimum_spacing_m: 1.2
+  # Reuse one crowd placement for 5 start/goal pairs (25 rendered modes), then
+  # relocate the existing meshes and rebuild planning occupancy for the next.
+  route_pairs_per_layout: 5
+  minimum_static_clearance_m: 0.35
+  ground_offset_m: 0.05
+  model_dir: data/smpl
+  texture_dir: data/smpl/SMPLitex-textures
+  appearance_seed: 142
+  shape_std: 0.55
+  shape_clip: 1.25
+
+planner:
+  occupancy_resolution_m: 0.05
+  # Effective person clearance is body_radius_m + robot_radius_m = 0.80m.
+  robot_radius_m: 0.45
+  coarse_resolution_m: 0.20
+  waypoint_spacing_m: 0.16
+  minimum_route_length_m: 5.0
+  maximum_route_length_m: 12.0
+  modes_per_pair: 5
+  lateral_offsets_m: [0.0, 1.5, -1.5, 3.0, -3.0]
+  via_fractions: [0.35, 0.50, 0.65]
+  refinement_radius_m: 0.30
+  refinement_deviation_weight: 0.8
+  spline_smoothing: 0.04
+  minimum_mode_separation_m: 0.35
+  # Five 0.16m waypoints (0.8m each side) smooth grid/spline heading jitter.
+  yaw_endpoint_lookahead_points: 5
+  global_smoothing_iterations: 160
+  global_smoothing_step: 0.22
+  global_reference_weight: 0.025
+  obstacle_influence_m: 0.80
+  # Position-trajectory constraint, not merely a filtered camera yaw.
+  maximum_turn_radians: 0.40
+
+camera:
+  camera_profile_id: world060_pitch0_hfov69_v1
+  # 1 m/s and 0.16 m/frame give the official 0.16 s NavDP waypoint clock.
+  speed_mps: 1.0
+  width: 640
+  height: 360
+  output_size: 224
+  horizontal_fov_degrees: 69.0
+  # Match the fixed CrowdSim robot camera mount used by PPO/FLUX collection.
+  height_range_m: [0.6, 0.6]
+  pitch_range_degrees: [0.0, 0.0]
+  depth_max_range_m: 5.0
+  render_subframes: 2
+  device: cuda:0
+  headless: true
+
+collection:
+  seed: 42
+  route_pairs: 20
+  routes_per_shard: 50
+  output_dir: output/navdp_offline_dataset

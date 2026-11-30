@@ -1,0 +1,7 @@
+visible_distance_m: 5.0
+visible_half_angle_degrees: 45.0
+prediction_dt: 0.16
+safety_distance: 3.0
+risk_weight: 10.0
+minimum_group_score_std: 1.0e-5
+filter_non_varying: true

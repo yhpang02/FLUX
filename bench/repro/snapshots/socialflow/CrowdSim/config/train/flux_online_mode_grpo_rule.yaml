@@ -1,0 +1,66 @@
+# Rule-only mode-conditioned Online GRPO. No Teacher or reward model.
+generator_checkpoint: output/flux_explicit_modes/RUN/checkpoints/flux_best.pt
+seed: 42
+
+train:
+  total_planning_observations: 20000
+  rollout_observations: 64
+  group_size: 8
+  flow_steps: 5
+  sde_noise_level: 0.7
+  inner_epochs: 1
+  minibatch_size: 8
+  learning_rate: 1.0e-6
+  weight_decay: 1.0e-4
+  # FLUX transition log-probability is averaged over HxD; retain its small PPO clip.
+  clip_range: 5.0e-4
+  adv_clip_max: 5.0
+  kl_beta: 0.01
+  gradient_clip: 1.0
+  decoder_last_n: 2
+  train_mode_embedding: true
+  save_every_updates: 10
+  output_dir: output/flux_online_mode_grpo_rule
+
+  # Continuous numerical anti-shrink penalty; no acceptance gate.
+  motion_constraint:
+    enabled: true
+    weight: 4.0
+    min_arc_length_ratio: 1.0
+    min_goal_progress_ratio: 1.0
+
+reward:
+  # This experiment prioritizes whether rule-only GRPO can improve pedestrian
+  # avoidance. Goal shaping remains only a weak navigation anchor.
+  human_clearance_weight: 3.0
+  static_obstacle_weight: 1.0
+  # Soft threshold; static clearance <= 0 is the hard collision threshold.
+  static_obstacle_safety_distance_m: 1.0
+  goal_progress_weight: 0.25
+  stop_weight: 1.0
+  smoothness_weight: 0.1
+  navigation_shaping:
+    preference_weight: 0.0
+    goal_progress_scale_m: 1.0
+    goal_reward_weight: 1.0
+    stop_displacement_m: 0.5
+    stop_penalty_weight: 1.0
+    goal_tolerance_m: 0.5
+    smoothness_weight: 0.1
+    smoothness_position_scale_m: 0.1
+    smoothness_yaw_scale_rad: 0.2
+
+human_clearance:
+  prediction_dt: 0.16
+  # Soft threshold: distances below this receive a continuous reward penalty.
+  safety_distance: 3.0
+  # Hard threshold: distances below this force the final advantage to -1.
+  collision_distance: 0.7
+  risk_weight: 1.0
+
+wandb:
+  enabled: true
+  project: crowdsim-flux-grpo
+  group: flux-online-mode-rule
+  name: null
+  tags: [flux, online, grpo, explicit-mode, rule]

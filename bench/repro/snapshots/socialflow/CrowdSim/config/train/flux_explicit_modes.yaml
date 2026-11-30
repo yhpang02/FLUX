@@ -1,0 +1,15 @@
+_include: flux_pretrain.yaml
+
+output_dir: output/flux_explicit_modes
+pretrained_checkpoint: NavDP/checkpoints/navdp-cross-modal.ckpt
+
+modes:
+  lambda_direction_alignment: 0.05
+  lambda_speed_alignment: 0.05
+  lambda_prior: 0.05
+  alignment_temperature: 0.1
+  ece_bins: 15
+
+train:
+  # Explicit-mode validation always covers the complete natural val split.
+  validation_batches: 0

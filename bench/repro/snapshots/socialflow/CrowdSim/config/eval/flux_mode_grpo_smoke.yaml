@@ -1,0 +1,5 @@
+# Two-robot environment used only by the Online Mode GRPO smoke test.
+_include: flux_policy.yaml
+
+navigation:
+  num_robots: 2

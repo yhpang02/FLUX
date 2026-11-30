@@ -1,0 +1,32 @@
+dataset: output/navdp_dataset/navdp_dataset_20260807_163715.pt
+pretrained_checkpoint: CrowdSim/navdp/navdp-cross-modal.ckpt
+output_dir: output/navdp_policy
+
+seed: 42
+device: cuda
+
+wandb:
+  enabled: true
+  project: crowdsim-navdp
+  entity: null
+  name: null
+  tags: [navdp, train]
+
+train:
+  epochs: 50
+  batch_size: 128
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+
+  validation_ratio: 0.1
+  validation_candidates: 8
+  validation_batches: 50
+
+  num_workers: 4
+  prefetch_factor: 2
+  pin_memory: true
+  persistent_workers: true
+
+  save_every: 5

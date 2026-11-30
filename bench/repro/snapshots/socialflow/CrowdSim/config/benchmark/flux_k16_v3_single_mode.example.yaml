@@ -1,0 +1,66 @@
+schema: crowdsim.flux-benchmark/v1
+name: flux_k16v3_single_mode_full_warehouse
+
+checkpoint:
+  path: /mnt/data8t/yizhong/checkpoints/MODEL/flux_best.pt
+  sha256: CHECKPOINT_SHA256
+
+code:
+  runtime:
+    path: /mnt/data8t/yizhong/projects/NavIsaacLab2.0_K16
+    commit: K16_RUNTIME_COMMIT
+    require_clean: true
+  flux:
+    path: /mnt/data8t/yizhong/projects/FLUX_BENCH
+    commit: FLUX_COMMIT
+    require_clean: true
+  isaaclab:
+    path: /mnt/data8t/yizhong/projects/IsaacLab_FLUX_STABLE
+    commit: ISAACLAB_COMMIT
+    require_clean: true
+
+docker:
+  image: flux:mode-eval-20260915
+  image_id: sha256:IMAGE_ID
+  container: flux_benchmark_k16
+  mounts:
+    /mnt/data8t/yizhong/projects/NavIsaacLab2.0_K16: /workspace/SocialFlow
+    /mnt/data8t/yizhong/projects/FLUX_BENCH: /workspace/FLUX
+    /mnt/data8t/yizhong/projects/IsaacLab_FLUX_STABLE: /workspace/IsaacLab
+    /mnt/data8t/yizhong/checkpoints: /workspace/checkpoints
+    /mnt/data8t/yizhong/datasets: /workspace/datasets
+    /mnt/data8t/yizhong/datasets/evals: /workspace/evals
+
+server:
+  entrypoint: CrowdSim/tools/navdp_categorical_k16_server.py
+  port: 8901
+  gpu: 0
+  algorithm: flux_k16v3_prior_argmax
+  candidates: 1
+  flow_steps: 5
+  mode_decision: prior_argmax
+  startup_timeout_s: 180
+  health:
+    ok: true
+    candidates: 1
+    joint_modes: 16
+    mode_decision: prior_argmax
+    mode_schema: trajectory_kmeans16_categorical_v3
+    load_report.mode_schema: trajectory_kmeans16_categorical_v3
+    load_report.initialized: []
+    load_report.migrated: []
+
+evaluation:
+  entrypoint: eval_socialnav_wheeled.py
+  experience: /workspace/IsaacLab/apps/isaacsim_4_5/isaaclab.python.dyn.kit
+  scene_dir: /workspace/datasets/DynBench/isaacsim_scene
+  scene_index: 0
+  scene_scale: 1.0
+  episodes: 100
+  batch_size: 10
+  gpu: 1
+  speed: 0.5
+  stop_threshold: -3.0
+
+output:
+  root: /mnt/data8t/yizhong/datasets/evals

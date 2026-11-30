@@ -1,0 +1,84 @@
+{
+  "config": {
+    "output": "/mnt/data8t/yizhong/output/dynbench_raw/ranger_safe_positive_rms020_u100_3x100_gpu1_20261029_031205",
+    "dataset": "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020",
+    "scenes": [
+      "Full_Warehouse",
+      "Hospital",
+      "Office"
+    ],
+    "episodes": 100,
+    "dependencies": [],
+    "gpus": [
+      1
+    ],
+    "wait_for_complete": [],
+    "startup_timeout": 600,
+    "stale_timeout": 180,
+    "episode_walltime_limit": 1800,
+    "max_attempts_per_episode": 3,
+    "min_free_mb": 18000,
+    "container": "isaacnav_dynbench_gpu1_20261025",
+    "code_root": "/mnt/data8t/yizhong/projects/FLUX_continuous_suite_v1_20261021",
+    "allowed_resident_commands": [
+      "/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/navdp/navdp_server.py --checkpoint /mnt/data8t/yizhong/checkpoints/anchor5_inputs/navdp-cross-modal.ckpt --port 9010",
+      "/mnt/data8t/yizhong/projects/FLUX_native_guard_6f5b4ff/baselines/flux/server.py --checkpoint /mnt/data8t/yizhong/checkpoints/flux_official/flux_v1.ckpt --port 9011"
+    ],
+    "provenance_files": [
+      "/mnt/data8t/yizhong/output/retained_grpo_assets/ranger_safe_positive_rms020_train1000_100iter_v1/dynamic_linear_cosine_decay_100_rms0.2_late2_safe_positive/update_0100.pt",
+      "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020/ours_selector_config.yaml",
+      "/mnt/data8t/yizhong/projects/a6b6_avoid_u100_3c220b3_20261016_165154/CrowdSim/tools/navdp_modeless_server.py"
+    ],
+    "required_sha256": {
+      "/mnt/data8t/yizhong/output/retained_grpo_assets/ranger_safe_positive_rms020_train1000_100iter_v1/dynamic_linear_cosine_decay_100_rms0.2_late2_safe_positive/update_0100.pt": "9e00d899a41fe64c0b3705ebf58d86d2c6ae6b2e410f8868aa5eeecc7037afe1",
+      "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020/ours_selector_config.yaml": "eb926f05a042e495872c41e23922977b54b49fb87c480e6782b527caeddcec69",
+      "/mnt/data8t/yizhong/projects/a6b6_avoid_u100_3c220b3_20261016_165154/CrowdSim/tools/navdp_modeless_server.py": "525aa6bbc11554b445660e21565f138f7a933c1b75874d2e151308a446ef88cc"
+    },
+    "models": {
+      "safe_positive_rms020_u100": {
+        "port": 9052,
+        "health_algorithm": "flux_modeless_pedestrian",
+        "required_health": {
+          "ok": true,
+          "candidates": 16,
+          "flow_steps": 5,
+          "memory_size": 8,
+          "mode_decision": "cost",
+          "modeless": true,
+          "checkpoint": "/mnt/data8t/yizhong/output/retained_grpo_assets/ranger_safe_positive_rms020_train1000_100iter_v1/dynamic_linear_cosine_decay_100_rms0.2_late2_safe_positive/update_0100.pt",
+          "load_report": {
+            "strict": true,
+            "schema": "modeless_pedestrian_ungated_memory_v4",
+            "modeless": true
+          }
+        },
+        "server_command": [
+          "/mnt/data8t/yizhong/envs/anchor5_sft/bin/python",
+          "-u",
+          "/mnt/data8t/yizhong/projects/a6b6_avoid_u100_3c220b3_20261016_165154/CrowdSim/tools/navdp_modeless_server.py",
+          "--port",
+          "9052",
+          "--device",
+          "cuda:0",
+          "--checkpoint",
+          "/mnt/data8t/yizhong/output/retained_grpo_assets/ranger_safe_positive_rms020_train1000_100iter_v1/dynamic_linear_cosine_decay_100_rms0.2_late2_safe_positive/update_0100.pt",
+          "--flux-root",
+          "/mnt/data8t/yizhong/projects/FLUX_dc5a4b4_20261014_220943",
+          "--candidates",
+          "16",
+          "--flow-steps",
+          "5",
+          "--selector-config",
+          "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020/ours_selector_config.yaml"
+        ]
+      }
+    }
+  },
+  "dataset_manifest_sha256": "0be0c7b240909d4ce52d62751a21c4050646438a22e8e691b028fb8f05124870",
+  "code_commit": "6bf7c0d3964329b3afd3b145513ac3a6c6c002a0",
+  "input_sha256": {
+    "/mnt/data8t/yizhong/output/retained_grpo_assets/ranger_safe_positive_rms020_train1000_100iter_v1/dynamic_linear_cosine_decay_100_rms0.2_late2_safe_positive/update_0100.pt": "9e00d899a41fe64c0b3705ebf58d86d2c6ae6b2e410f8868aa5eeecc7037afe1",
+    "/mnt/data8t/yizhong/output/dynbench_raw/evalsets/main_three_scenes_20261020/ours_selector_config.yaml": "eb926f05a042e495872c41e23922977b54b49fb87c480e6782b527caeddcec69",
+    "/mnt/data8t/yizhong/projects/a6b6_avoid_u100_3c220b3_20261016_165154/CrowdSim/tools/navdp_modeless_server.py": "525aa6bbc11554b445660e21565f138f7a933c1b75874d2e151308a446ef88cc"
+  }
+}

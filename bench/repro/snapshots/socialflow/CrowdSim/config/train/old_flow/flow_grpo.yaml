@@ -1,0 +1,129 @@
+# FlowGRPO Stage-3 fine-tuning.
+
+scene: warehouse
+
+humanoid:
+  human_mesh: true
+  hide_humanoid: true
+  checkpoint: data/pretrained_models/masked_mimic/smpl/last.ckpt
+  motion_file: ../Assets/motion/amass_smpl_validation.pt
+  min_heading_speed: 0.05
+  state_recording:
+    enabled: true
+    record_fps: 10
+    record_dir: output/crowdsim_humanoid_state
+    record_envs: "0"
+    auto_record: false
+    key: H
+
+car:
+  usd: nova_carter
+  prim_name: Car
+  z: 0.0
+
+sensors:
+  camera:
+    enabled: true
+    height: 480
+    width: 640
+    horizontal_fov: 90.0
+    mount_prim_path: chassis_link
+    pos: [0.25, 0.0, 0.6]
+    rot: [0.5, -0.5, 0.5, -0.5]
+    convention: ros
+    record_fps: 10.0
+    record_dir: output/crowdsim_camera
+    record_envs: "0"
+    auto_record: false
+  lidar:
+    enabled: false
+    horizontal_res: 1.0
+    mesh_prims: [/World/Scene]
+
+navigation:
+  num_humanoids: 20
+  num_robots: 20
+  path:
+    seed: 7
+    planning_step_size: 0.5
+    planning_clearance: 0.5
+    min_start_goal_distance: 7.0
+    max_start_goal_distance: 10.0
+    min_spawn_spacing: 1.5
+  goal_tolerance: 0.75
+  waypoint_tolerance: 0.5
+  collision_distance: 0.7
+  local:
+    target_timestep: 10
+    max_speed: 1.0
+    agent_radius: 0.35
+    safe_distance: 1.2
+    neighbor_radius: 4.0
+    interaction_radius: 5.0
+    velocity_smoothing: 0.8
+    max_acceleration: 4.0
+    max_yaw_rate: 3.0
+    prediction_horizon: 3.5
+    ttc_threshold: 3.0
+    ttc_gain: 28.0
+  update_hz: 30.0
+  log_interval: 30
+  rl:
+    # Model-facing observation fields are inferred from the CFM checkpoint.
+    max_linear_velocity: 1.0
+    max_angular_velocity: 1.0
+    depth_max_range: 5.0
+    max_episode_steps: 800
+    stuck_window: 300
+    stuck_threshold: 0.1
+  recording:
+    enabled: true
+    output_dir: output/crowdsim_navigation
+
+markers:
+  enabled: true
+
+viewer:
+  camera_mode: free
+  camera_eye: [8.0, -8.0, 15.0]
+  camera_target: [0.0, 0.0, 1.0]
+
+grpo:
+  train:
+    rollout_steps: 256
+    total_steps: 500000
+    group_size: 8
+    noise_level: 0.7
+    clip_range: 0.0005
+    adv_clip_max: 5.0
+    num_inner_epochs: 1
+    minibatch_size: 16
+    lr: 0.000003
+    weight_decay: 0.0001
+    max_grad_norm: 1.0
+    save_interval: 20000
+    resume: null  # set to a GRPO checkpoint to restore model/optimizer/step
+    output_dir: output/flow_grpo
+    wandb: true
+  reward:
+    goal_weight: 1.0
+    wall_weight: 1.0
+    smooth_weight: 0.1
+    first_action_weight: 0.02  # small boundary-continuity penalty
+    agent_weight: 1.0
+    wall_distance: 1.5
+    agent_distance: 1.0
+  metrics:
+    moving_threshold: 0.05
+  visualization:
+    enabled: true
+    interval_steps: 20000
+    frames: 600
+    fps: 15.0
+    scale: 1.0
+  resource:
+    gpu_index: null  # inferred from CUDA_VISIBLE_DEVICES when null
+    min_free_memory_gb: 0.0
+    safety_reserve_gb: 20.0
+    poll_interval_seconds: 30
+    max_wait_minutes: 0  # zero waits indefinitely

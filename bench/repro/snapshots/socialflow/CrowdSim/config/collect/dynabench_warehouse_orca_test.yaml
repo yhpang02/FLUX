@@ -1,0 +1,47 @@
+_include: dynabench_warehouse_plan.yaml
+dynamic_people:
+  enabled: true
+  method: orca
+  count: 3
+  # Quality filtering is intentionally disabled for unrestricted collection.
+  filter_invalid: false
+  require_success: false
+  success_min_progress: 0.50
+  stuck_displacement_m: 0.10
+  max_angular_speed_rps: 3.0
+  angular_speed_p95_rps: 2.0
+  max_heading_reversals: 60
+  minimum_robot_travel_m: 3.0
+  max_angular_speed_rps: 1.5
+  max_heading_reversals: 28
+  minimum_robot_travel_m: 8.0
+  duration_s: 20.0
+  speed_mps: 0.9
+  substeps: 4
+  spawn_distance_to_route_m: 4.0
+  spawn_route_start_fraction: 0.20
+  oncoming_fraction: 0.67
+  crossing_offset_m: 3.0
+  goal_reference_distance_m: 3.0
+  goal_min_distance_m: 4.0
+  goal_max_distance_m: 18.0
+  goal_min_route_length_m: 10.0
+  robot_route_lookahead_m: 0.8
+  people_route_lookahead_m: 0.45
+  people_reverse_at_goal: true
+  minimum_goal_bearing_separation_rad: 1.0472
+  robot_smoothing_iterations: 24
+  robot_smoothing_weight: 0.40
+  robot_smoothing_max_deviation_m: 0.30
+  animation:
+    enabled: true
+    motion_file: examples/data/smplx/walking_smplx_amass.npz
+    up_axis: y
+    seed: 142
+    blend_time_s: 0.25
+planner:
+  heading_alignment:
+    enabled: false
+collection:
+  route_pairs: 10
+  routes_per_shard: 1

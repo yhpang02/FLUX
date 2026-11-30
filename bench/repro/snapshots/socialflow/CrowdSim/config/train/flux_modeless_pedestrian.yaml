@@ -1,0 +1,26 @@
+dataset: output/navdp_dataset
+flux_root: FLUX
+pretrained_checkpoint: NavDP/checkpoints/navdp-cross-modal.ckpt
+normalization_config: null
+output_dir: output/modeless_pedestrian
+seed: 42
+device: cuda
+pedestrian:
+  num_queries: 4
+  lambda_current: 0.2
+  lambda_delta: 1.0
+  lambda_exist: 0.075
+train:
+  epochs: 10
+  batch_size: 32
+  gradient_accumulation_steps: 1
+  learning_rate: 5.0e-5
+  rgbd_tail_learning_rate: 5.0e-6
+  weight_decay: 1.0e-4
+  gradient_clip: 1.0
+  flow_integration_steps: 5
+  validation_ratio: 0.1
+  validation_batches: 50
+  validation_candidates: 8
+  num_workers: 4
+  log_every_batches: 100

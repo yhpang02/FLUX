@@ -1,0 +1,24 @@
+# Formal dynamic-crowd benchmark using the same camera and motion contract as
+# PPO collection, FLUX SFT, preference collection and online GRPO.
+_include: flux_policy.yaml
+
+wandb:
+  enabled: true
+  project: crowdsim-flux
+  entity: null
+  name: null
+  tags: [flux, crowd, eval, pedestrian-avoidance]
+
+evaluation:
+  steps: 900
+  headless: true
+  seed: 42
+  episodes_per_robot: 100
+  timeout_steps: 3000
+  output_dir: output/flux_crowd_eval
+
+render:
+  max_frames: 300
+  fps: 10.0
+  trail_length: 120
+  tile_px: 900

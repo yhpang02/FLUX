@@ -1,0 +1,22 @@
+_include: dynabench_full_warehouse_orca_test.yaml
+
+# Static crowd layouts for mining clear human-detour supervision.  Dynamic
+# ORCA pedestrians are disabled so route changes are caused by standing people.
+static_people:
+  enabled: true
+  count: 40
+  body_radius_m: 0.35
+  minimum_spacing_m: 1.0
+  minimum_static_clearance_m: 0.35
+  route_pairs_per_layout: 1
+
+dynamic_people:
+  enabled: false
+
+planner:
+  minimum_route_length_m: 25.0
+  maximum_route_length_m: 40.0
+
+collection:
+  route_pairs: 1000
+  routes_per_shard: 1

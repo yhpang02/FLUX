@@ -1,0 +1,32 @@
+mode_decision: cost
+
+allocation:
+  minimum_per_mode: 1
+  temperature: 1.0
+
+depth_esdf:
+  enabled: true
+  max_depth_m: 6.0
+  voxel_size_m: 0.05
+  grid_size: [80, 30, 120]
+  grid_origin_m: [-2.0, -0.5, 0.0]
+  pointcloud_downsample: 2
+  obstacle_inflation_m: 0.20
+  camera_height_m: 0.40
+  minimum_obstacle_height_m: 0.05
+  maximum_obstacle_height_m: 1.50
+  estimate_ground_plane: true
+  ground_plane_bin_size_m: 0.20
+  ground_plane_distance_threshold_m: 0.04
+  ground_plane_ransac_iterations: 64
+  ground_plane_min_inliers: 20
+  ground_plane_max_slope: 0.50
+  query_height_m: 0.15
+  trajectory_start_ignore_distance_m: 0.20
+  max_query_points: 40
+
+selector:
+  clearance_cap_m: 1.20
+  goal_cost_weight: 1.0
+  clearance_cost_weight: 4.0
+  continuity_cost_weight: 1.0
