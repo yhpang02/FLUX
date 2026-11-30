@@ -25,6 +25,7 @@ Docker bind mount** `/mnt/data8t`. Commands run from the FLUX checkout:
 python3 bench/repro/run.py plan --work /mnt/data8t/yizhong/bench-repro-run
 python3 bench/repro/run.py prepare --work /mnt/data8t/yizhong/bench-repro-run
 python3 bench/repro/run.py check --work /mnt/data8t/yizhong/bench-repro-run
+python3 bench/repro/run.py smoke --work /mnt/data8t/yizhong/bench-repro-run --gpu 0
 python3 bench/repro/run.py run --work /mnt/data8t/yizhong/bench-repro-run
 ```
 
@@ -49,3 +50,30 @@ working-directory bind and resolve the symlinks in the canonical
 `main_three_scenes_20261020` asset set. The manifests name the required
 Python environments and weight files. This branch covers the closed-loop
 evaluation, not training, open-loop ablations, or optional video tooling.
+
+## GPU smoke and container recovery
+
+`smoke` runs one complete episode per method (Full Warehouse episode 0
+by default) and writes separately to `<work>/smoke-runs/`. A terminal
+collision or timeout is distinct from an infrastructure failure.
+
+Check container GPU access with `docker exec <container> nvidia-smi -L`.
+If the host sees the GPUs but the existing container shows
+`Failed to initialize NVML`, start a separate container. From the FLUX
+checkout on bench, with a free GPU and unoccupied policy ports:
+
+```bash
+B=/mnt/data8t/yizhong
+C=isaacnav_bench_repro
+docker run -d --name "$C" --gpus all --network host --ipc host --shm-size 8g \
+  -e DISPLAY= -e ACCEPT_EULA=Y -e PRIVACY_CONSENT=Y \
+  -e NVIDIA_DRIVER_CAPABILITIES=all -e VK_DRIVER_FILES=/etc/vulkan/icd.d/nvidia_icd.json \
+  -v /mnt/data8t:/mnt/data8t \
+  -v "$B/projects/IsaacLab_zeying_138c1eb:/workspace/IsaacLab" \
+  -v "$B/datasets/isaac-sim-assets-1-4.5.0:/workspace/NavDP/assets/isaacsim_assets" \
+  -v "$B/datasets:/workspace/datasets" \
+  -v "$(pwd):/workspace/FLUX" \
+  --entrypoint /bin/bash flux:v1-local -c 'sleep infinity'
+docker exec "$C" nvidia-smi -L
+python3 bench/repro/run.py smoke --work "$B/bench-repro-fresh" --container "$C" --gpu 0
+```
