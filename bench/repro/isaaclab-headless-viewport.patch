@@ -1,7 +1,7 @@
 diff --git a/source/isaaclab/isaaclab/sim/simulation_context.py b/source/isaaclab/isaaclab/sim/simulation_context.py
 --- a/source/isaaclab/isaaclab/sim/simulation_context.py
 +++ b/source/isaaclab/isaaclab/sim/simulation_context.py
-@@ -221,9 +221,5 @@
+@@ -221,9 +221,4 @@
 -        # check the case where we don't need to render the viewport
 -        # since render_viewport can only be False in headless mode, we only need to check for offscreen_render
 -        if not self._render_viewport and self._offscreen_render:
@@ -11,5 +11,6 @@ diff --git a/source/isaaclab/isaaclab/sim/simulation_context.py b/source/isaacla
 -            get_active_viewport().updates_enabled = False
 +        # Do not toggle the GUI viewport in headless bench containers.
 +        # Offscreen sensor rendering below is independent of this toggle.
- 
+-
++
          # override enable scene querying if rendering is enabled
